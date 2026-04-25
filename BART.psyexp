@@ -68,7 +68,7 @@
     <Param val="1000" valType="num" updates="None" name="plPupilRemoteTimeoutMs"/>
     <Param val="False" valType="bool" updates="None" name="plPupillometryOnly"/>
     <Param val="psychopy_iohub_surface" valType="str" updates="None" name="plSurfaceName"/>
-    <Param val="1" valType="code" updates="None" name="runMode"/>
+    <Param val="0" valType="code" updates="None" name="runMode"/>
     <Param val="False" valType="bool" updates="None" name="rush"/>
     <Param val="time" valType="str" updates="None" name="sortColumns"/>
     <Param val="" valType="str" updates="None" name="tbLicenseFile"/>
@@ -570,13 +570,13 @@
         <Param val="False" valType="bool" updates="None" name="useWindowParams"/>
       </RoutineSettingsComponent>
       <CodeComponent name="code_changeme" plugin="None">
-        <Param val="import random&amp;#10;import math&amp;#10;" valType="extendedCode" updates="constant" name="Before Experiment"/>
-        <Param val="import * as random from 'random';&amp;#10;import * as math from 'math';&amp;#10;" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
+        <Param val="# if python&amp;#10;import random&amp;#10;import math&amp;#10;import warnings&amp;#10;warnings.filterwarnings(&quot;ignore&quot;, message=&quot;iCCP&quot;)&amp;#10;warnings.filterwarnings(&quot;ignore&quot;, message=&quot;Font Manager failed to load file&quot;)&amp;#10;# endif" valType="extendedCode" updates="constant" name="Before Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
         <Param val="##&amp;#10;##&amp;#10;##&amp;#10;## 可以对以下参数做修改以做全局调整&amp;#10;## 每个trial开始时注视点呈现时间（单位：秒）&amp;#10;time_fix = 1&amp;#10;## 每次爆炸后爆炸效果呈现时间（单位：秒）&amp;#10;time_explode = 1&amp;#10;## 每个block后注视点呈现时间（单位：秒）&amp;#10;time_fix_rest = 1&amp;#10;## 每次按键时气球往四周的涨幅（单位：度）&amp;#10;len_per_pump = 0.3&amp;#10;## 最大按压次数&amp;#10;len_max = 30&amp;#10;##&amp;#10;##&amp;#10;##&amp;#10;try:&amp;#10;    money&amp;#10;    block+=1&amp;#10;except NameError:&amp;#10;    money = 0&amp;#10;    block = 1&amp;#10;&amp;#10;t_start=f'block {block}'&amp;#10;t_last_balloon = f&quot;￥  {0.0:05.2f}&quot;&amp;#10;t_total_earn = f&quot;￥  {money:05.2f}&quot;&amp;#10;" valType="extendedCode" updates="constant" name="Begin Experiment"/>
-        <Param val="time_fix = 1;&amp;#10;time_explode = 1;&amp;#10;time_fix_rest = 1;&amp;#10;len_per_pump = 0.3;&amp;#10;len_max = 30;&amp;#10;try {&amp;#10;    money;&amp;#10;    block += 1;&amp;#10;} catch(e) {&amp;#10;    if ((e instanceof NameError)) {&amp;#10;        money = 0;&amp;#10;        block = 1;&amp;#10;    } else {&amp;#10;        throw e;&amp;#10;    }&amp;#10;}&amp;#10;t_start = `block ${block}`;&amp;#10;t_last_balloon = `￥  ${util.pad(Number.parseFloat(0.0).toFixed(2), 5)}`;&amp;#10;t_total_earn = `￥  ${util.pad(Number.parseFloat(money).toFixed(2), 5)}`;&amp;#10;" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
         <Param val="" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
         <Param val="" valType="extendedCode" updates="constant" name="Begin Routine"/>
-        <Param val="Auto-&gt;JS" valType="str" updates="None" name="Code Type"/>
+        <Param val="Py" valType="str" updates="None" name="Code Type"/>
         <Param val="" valType="extendedCode" updates="constant" name="Each Frame"/>
         <Param val="" valType="extendedCode" updates="constant" name="Each JS Frame"/>
         <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>

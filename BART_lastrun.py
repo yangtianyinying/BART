@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 This experiment was created using PsychoPy3 Experiment Builder (v2026.1.1),
-    on 四月 25, 2026, at 23:16
+    on 四月 25, 2026, at 23:28
 If you publish work using this script the most relevant publication is:
 
     Peirce J, Gray JR, Simpson S, MacAskill M, Höchenberger R, Sogo H, Kastman E, Lindeløv JK. (2019) 
@@ -33,9 +33,13 @@ import sys  # to get file system encoding
 from psychopy.hardware import keyboard
 
 # Run 'Before Experiment' code from code_changeme
+# if python
 import random
 import math
-
+import warnings
+warnings.filterwarnings("ignore", message="iCCP")
+warnings.filterwarnings("ignore", message="Font Manager failed to load file")
+# endif
 # --- Setup global variables (available in all functions) ---
 # create a device manager to handle hardware (keyboards, mice, mirophones, speakers, etc.)
 deviceManager = hardware.DeviceManager()
@@ -393,7 +397,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     ## 每个block后注视点呈现时间（单位：秒）
     time_fix_rest = 1
     ## 每次按键时气球往四周的涨幅（单位：度）
-    len_per_pump = 0.4
+    len_per_pump = 0.3
+    ## 最大按压次数
+    len_max = 30
     ##
     ##
     ##
@@ -407,7 +413,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     t_start=f'block {block}'
     t_last_balloon = f"￥  {0.0:05.2f}"
     t_total_earn = f"￥  {money:05.2f}"
-    len_max = math.floor(6.8/2/len_per_pump)+1
+    
     text_start = visual.TextStim(win=win, name='text_start',
         text='',
         font='Arial',

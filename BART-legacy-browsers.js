@@ -12,10 +12,6 @@ let expInfo = {
 let PILOTING = util.getUrlParameters().has('__pilotToken');
 
 // Start code blocks for 'Before Experiment'
-// Run 'Before Experiment' code from code_changeme
-import * as random from 'random';
-import * as math from 'math';
-
 // init psychoJS:
 const psychoJS = new PsychoJS({
   debug: true
@@ -108,14 +104,6 @@ async function updateInfo() {
 
 
 var changethisClock;
-var time_fix;
-var time_explode;
-var time_fix_rest;
-var len_per_pump;
-var len_max;
-var t_start;
-var t_last_balloon;
-var t_total_earn;
 var text_start;
 var trialClock;
 var fix;
@@ -136,27 +124,6 @@ var routineTimer;
 async function experimentInit() {
   // Initialize components for Routine "changethis"
   changethisClock = new util.Clock();
-  // Run 'Begin Experiment' code from code_changeme
-  time_fix = 1;
-  time_explode = 1;
-  time_fix_rest = 1;
-  len_per_pump = 0.3;
-  len_max = 30;
-  try {
-      money;
-      block += 1;
-  } catch(e) {
-      if ((e instanceof NameError)) {
-          money = 0;
-          block = 1;
-      } else {
-          throw e;
-      }
-  }
-  t_start = `block ${block}`;
-  t_last_balloon = `￥  ${util.pad(Number.parseFloat(0.0).toFixed(2), 5)}`;
-  t_total_earn = `￥  ${util.pad(Number.parseFloat(money).toFixed(2), 5)}`;
-  
   text_start = new visual.TextStim({
     win: psychoJS.window,
     name: 'text_start',
@@ -885,6 +852,8 @@ function trialRoutineEachFrame() {
 }
 
 
+var t_last_balloon;
+var t_total_earn;
 function trialRoutineEnd(snapshot) {
   return async function () {
     //--- Ending Routine 'trial' ---
