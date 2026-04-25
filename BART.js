@@ -120,10 +120,10 @@ var time_fix;
 var time_explode;
 var time_fix_rest;
 var len_per_pump;
+var len_max;
 var t_start;
 var t_last_balloon;
 var t_total_earn;
-var len_max;
 var text_start;
 var trialClock;
 var fix;
@@ -148,7 +148,8 @@ async function experimentInit() {
   time_fix = 1;
   time_explode = 1;
   time_fix_rest = 1;
-  len_per_pump = 0.4;
+  len_per_pump = 0.3;
+  len_max = 30;
   try {
       money;
       block += 1;
@@ -163,7 +164,6 @@ async function experimentInit() {
   t_start = `block ${block}`;
   t_last_balloon = `￥  ${util.pad(Number.parseFloat(0.0).toFixed(2), 5)}`;
   t_total_earn = `￥  ${util.pad(Number.parseFloat(money).toFixed(2), 5)}`;
-  len_max = (Math.floor((6.8 / len_per_pump)) + 1);
   
   text_start = new visual.TextStim({
     win: psychoJS.window,
