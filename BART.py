@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 This experiment was created using PsychoPy3 Experiment Builder (v2026.1.1),
-    on 四月 25, 2026, at 20:35
+    on 四月 25, 2026, at 22:34
 If you publish work using this script the most relevant publication is:
 
     Peirce J, Gray JR, Simpson S, MacAskill M, Höchenberger R, Sogo H, Kastman E, Lindeløv JK. (2019) 
@@ -378,21 +378,23 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     
     # --- Initialize components for Routine "changethis" ---
     # Run 'Begin Experiment' code from code_changeme
-    # 可以对以下参数做修改以做全局调整
-    # 每个trial开始时注视点呈现时间（单位：秒）
+    ## 可以对以下参数做修改以做全局调整
+    ## 每个trial开始时注视点呈现时间（单位：秒）
     time_fix = 1
-    # 每次爆炸后爆炸效果呈现时间（单位：秒）
+    ## 每次爆炸后爆炸效果呈现时间（单位：秒）
     time_explode = 1
-    # 每个block后注视点呈现时间（单位：秒）
+    ## 每个block后注视点呈现时间（单位：秒）
     time_fix_rest = 1
-    # 每次按键时气球往四周的涨幅（单位：度）
+    ## 每次按键时气球往四周的涨幅（单位：度）
     len_per_pump = 0.4
-    # 以下请勿调整
+    ##
+    ##
+    ##
     import math
     import random
     try:
         money
-        block
+        block+=1
     except NameError:
         money = 0
         block = 1
@@ -400,7 +402,6 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     t_start=f'block {block}'
     t_last_balloon = f"￥  {0.0:05.2f}"
     t_total_earn = f"￥  {money:05.2f}"
-    
     len_max = math.floor(6.8/len_per_pump)+1
     text_start = visual.TextStim(win=win, name='text_start',
         text='',
@@ -486,7 +487,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     
     # --- Initialize components for Routine "rest" ---
     # Run 'Begin Experiment' code from code_rest
-    block += 1
+    
     
     fix_rest = visual.ShapeStim(
         win=win, name='fix_rest', vertices='cross',
@@ -786,11 +787,12 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
                 # update/draw components on each frame
                 # Run 'Each Frame' code from code_trial
-                resp_new=key_resp_1.keys
+                resp_new = key_resp_1.keys
                 if resp_new != resp_old:
                     if resp_new[-1] =='j':
                         n_pump += 1
-                        if explode_list[n_pump - 1] == 1 or n_pump == len_max:
+                        n_index = n_pump-1
+                        if explode_list[n_index] == 1 or n_pump == len_max:
                             explode_or_not = 1
                             continueRoutine = False
                         else:
