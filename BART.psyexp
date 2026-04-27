@@ -100,8 +100,8 @@
         <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
         <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
         <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
-        <Param val="&amp;#10;        // add-on: list(s: string): string[]&amp;#10;        function list(s) {&amp;#10;            // if s is a string, we return a list of its characters&amp;#10;            if (typeof s === 'string')&amp;#10;                return s.split('');&amp;#10;            else&amp;#10;                // otherwise we return s:&amp;#10;                return s;&amp;#10;        }&amp;#10;&amp;#10;        half_len_balloon = 20;&amp;#10;size_balloon = [(2 * half_len_balloon), (2 * half_len_balloon)];&amp;#10;n_pump = 0;&amp;#10;resp_old = [];&amp;#10;resp_new = [];&amp;#10;explode_list = list(util.range(1, (explode_range + 1)));&amp;#10;Math.random.shuffle(explode_list);&amp;#10;listlindex = util.index(explode_list, 1);&amp;#10;" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
-        <Param val="half_len_balloon = 20&amp;#10;size_balloon = (2*half_len_balloon,2*half_len_balloon)&amp;#10;n_pump = 0&amp;#10;resp_old=[]&amp;#10;resp_new=[]&amp;#10;explode_list=list(range(1,explode_range+1))&amp;#10;random.shuffle(explode_list)&amp;#10;listlindex = explode_list.index(1)" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="&amp;#10;        // add-on: list(s: string): string[]&amp;#10;        function list(s) {&amp;#10;            // if s is a string, we return a list of its characters&amp;#10;            if (typeof s === 'string')&amp;#10;                return s.split('');&amp;#10;            else&amp;#10;                // otherwise we return s:&amp;#10;                return s;&amp;#10;        }&amp;#10;&amp;#10;        import * as random from 'random';&amp;#10;half_len_balloon = 20;&amp;#10;size_balloon = [(2 * half_len_balloon), (2 * half_len_balloon)];&amp;#10;n_pump = 0;&amp;#10;resp_old = [];&amp;#10;resp_new = [];&amp;#10;explode_list = list(util.range(1, (explode_range + 1)));&amp;#10;Math.random.shuffle(explode_list);&amp;#10;util.shuffle(explode_list);&amp;#10;listlindex = util.index(explode_list, 1);&amp;#10;" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="half_len_balloon = 20&amp;#10;size_balloon = (2*half_len_balloon,2*half_len_balloon)&amp;#10;n_pump = 0&amp;#10;resp_old=[]&amp;#10;resp_new=[]&amp;#10;explode_list=list(range(1,explode_range+1))&amp;#10;# if python&amp;#10;import random&amp;#10;random.shuffle(explode_list)&amp;#10;# else js&amp;#10;util.shuffle(explode_list)&amp;#10;# endif&amp;#10;listlindex = explode_list.index(1)" valType="extendedCode" updates="constant" name="Begin Routine"/>
         <Param val="Auto-&gt;JS" valType="str" updates="None" name="Code Type"/>
         <Param val="resp_new = key_resp_1.keys&amp;#10;if resp_new != resp_old:&amp;#10;    if resp_new[-1] =='j':&amp;#10;        n_pump += 1&amp;#10;        n_index = n_pump-1&amp;#10;        if explode_list[n_index] == 1 or n_pump == len_max:&amp;#10;            explode_or_not = 1&amp;#10;            continueRoutine = False&amp;#10;        else:&amp;#10;            half_len_balloon += len_per_pump&amp;#10;            size_balloon = (2*half_len_balloon,2*half_len_balloon)&amp;#10;            explode_or_not = 0&amp;#10;    else:&amp;#10;        explode_or_not = 0&amp;#10;        continueRoutine = False&amp;#10;resp_old=key_resp_1.keys&amp;#10;&amp;#10;&amp;#10;" valType="extendedCode" updates="constant" name="Each Frame"/>
         <Param val="resp_new = key_resp_1.keys;&amp;#10;if ((resp_new !== resp_old)) {&amp;#10;    if ((resp_new.slice((- 1))[0] === &quot;j&quot;)) {&amp;#10;        n_pump += 1;&amp;#10;        n_index = (n_pump - 1);&amp;#10;        if (((explode_list[n_index] === 1) || (n_pump === len_max))) {&amp;#10;            explode_or_not = 1;&amp;#10;            continueRoutine = false;&amp;#10;        } else {&amp;#10;            half_len_balloon += len_per_pump;&amp;#10;            size_balloon = [(2 * half_len_balloon), (2 * half_len_balloon)];&amp;#10;            explode_or_not = 0;&amp;#10;        }&amp;#10;    } else {&amp;#10;        explode_or_not = 0;&amp;#10;        continueRoutine = false;&amp;#10;    }&amp;#10;}&amp;#10;resp_old = key_resp_1.keys;&amp;#10;" valType="extendedCode" updates="constant" name="Each JS Frame"/>
@@ -137,7 +137,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="$time_fix" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="from exp settings" valType="str" updates="None" name="units"/>
+        <Param val="pix" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="" valType="list" updates="constant" name="vertices"/>
       </PolygonComponent>
@@ -186,7 +186,7 @@
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
         <Param val="128" valType="num" updates="constant" name="texture resolution"/>
-        <Param val="from exp settings" valType="str" updates="None" name="units"/>
+        <Param val="pix" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
       </ImageComponent>
       <ImageComponent name="collect" plugin="None">
@@ -215,7 +215,7 @@
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
         <Param val="128" valType="num" updates="constant" name="texture resolution"/>
-        <Param val="from exp settings" valType="str" updates="None" name="units"/>
+        <Param val="pix" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
       </ImageComponent>
       <ImageComponent name="balloon" plugin="None">
@@ -244,7 +244,7 @@
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
         <Param val="128" valType="num" updates="constant" name="texture resolution"/>
-        <Param val="from exp settings" valType="str" updates="None" name="units"/>
+        <Param val="pix" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
       </ImageComponent>
       <ImageComponent name="last_balloon" plugin="None">
@@ -273,7 +273,7 @@
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
         <Param val="128" valType="num" updates="constant" name="texture resolution"/>
-        <Param val="from exp settings" valType="str" updates="None" name="units"/>
+        <Param val="pix" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
       </ImageComponent>
       <ImageComponent name="total_earn" plugin="None">
@@ -302,7 +302,7 @@
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
         <Param val="128" valType="num" updates="constant" name="texture resolution"/>
-        <Param val="from exp settings" valType="str" updates="None" name="units"/>
+        <Param val="pix" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
       </ImageComponent>
       <TextComponent name="text_last_balloon" plugin="None">
@@ -328,7 +328,7 @@
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
         <Param val="$t_last_balloon" valType="str" updates="set every repeat" name="text"/>
-        <Param val="from exp settings" valType="str" updates="None" name="units"/>
+        <Param val="pix" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="" valType="num" updates="constant" name="wrapWidth"/>
       </TextComponent>
@@ -355,7 +355,7 @@
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
         <Param val="$t_total_earn" valType="str" updates="set every repeat" name="text"/>
-        <Param val="from exp settings" valType="str" updates="None" name="units"/>
+        <Param val="pix" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="" valType="num" updates="constant" name="wrapWidth"/>
       </TextComponent>
@@ -609,7 +609,7 @@
         <Param val="1.5" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
         <Param val="$t_start" valType="str" updates="set every repeat" name="text"/>
-        <Param val="from exp settings" valType="str" updates="None" name="units"/>
+        <Param val="pix" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="" valType="num" updates="constant" name="wrapWidth"/>
       </TextComponent>

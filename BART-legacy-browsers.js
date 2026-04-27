@@ -85,9 +85,6 @@ psychoJS.start({
 
 psychoJS.experimentLogger.setLevel(core.Logger.ServerLevel.INFO);
 
-
-var currentLoop;
-var frameDur;
 async function updateInfo() {
   currentLoop = psychoJS.experiment;  // right now there are no loops
   expInfo['date'] = util.MonotonicClock.getDateStr();  // add a simple timestamp
@@ -115,25 +112,6 @@ async function updateInfo() {
   return Scheduler.Event.NEXT;
 }
 
-
-var changethisClock;
-var text_start;
-var trialClock;
-var fix;
-var key_resp_1;
-var pump;
-var collect;
-var balloon;
-var last_balloon;
-var total_earn;
-var text_last_balloon;
-var text_total_earn;
-var resultClock;
-var explode;
-var restClock;
-var fix_rest;
-var globalClock;
-var routineTimer;
 async function experimentInit() {
   // Initialize components for Routine "changethis"
   changethisClock = new util.Clock();
@@ -142,7 +120,7 @@ async function experimentInit() {
     name: 'text_start',
     text: '',
     font: 'Times New Roman',
-    units: undefined, 
+    units: 'pix', 
     pos: [0, 0], draggable: false, height: 70.0,  wrapWidth: undefined, ori: 0.0,
     languageStyle: 'LTR',
     color: new util.Color('white'),  opacity: undefined,
@@ -152,7 +130,7 @@ async function experimentInit() {
   // Initialize components for Routine "trial"
   trialClock = new util.Clock();
   fix = new visual.ShapeStim ({
-    win: psychoJS.window, name: 'fix', 
+    win: psychoJS.window, name: 'fix', units : 'pix', 
     vertices: 'cross', size:[30, 30],
     ori: 0.0, 
     pos: [0, 0], 
@@ -171,7 +149,7 @@ async function experimentInit() {
   
   pump = new visual.ImageStim({
     win : psychoJS.window,
-    name : 'pump', units : undefined, 
+    name : 'pump', units : 'pix', 
     image : 'pump.png', mask : undefined,
     anchor : 'bottom-center',
     ori : 0.0, 
@@ -184,7 +162,7 @@ async function experimentInit() {
   });
   collect = new visual.ImageStim({
     win : psychoJS.window,
-    name : 'collect', units : undefined, 
+    name : 'collect', units : 'pix', 
     image : 'collect.png', mask : undefined,
     anchor : 'bottom-center',
     ori : 0.0, 
@@ -197,7 +175,7 @@ async function experimentInit() {
   });
   balloon = new visual.ImageStim({
     win : psychoJS.window,
-    name : 'balloon', units : undefined, 
+    name : 'balloon', units : 'pix', 
     image : 'balloon.png', mask : undefined,
     anchor : 'bottom-center',
     ori : 0.0, 
@@ -210,7 +188,7 @@ async function experimentInit() {
   });
   last_balloon = new visual.ImageStim({
     win : psychoJS.window,
-    name : 'last_balloon', units : undefined, 
+    name : 'last_balloon', units : 'pix', 
     image : 'last_balloon.png', mask : undefined,
     anchor : 'center',
     ori : 0.0, 
@@ -223,7 +201,7 @@ async function experimentInit() {
   });
   total_earn = new visual.ImageStim({
     win : psychoJS.window,
-    name : 'total_earn', units : undefined, 
+    name : 'total_earn', units : 'pix', 
     image : 'total_earn.png', mask : undefined,
     anchor : 'center',
     ori : 0.0, 
@@ -239,7 +217,7 @@ async function experimentInit() {
     name: 'text_last_balloon',
     text: '',
     font: 'Times New Roman',
-    units: undefined, 
+    units: 'pix', 
     pos: [960, (- 600)], draggable: false, height: 50.0,  wrapWidth: undefined, ori: 0.0,
     languageStyle: 'LTR',
     color: new util.Color((-1.0000, -1.0000, -1.0000)),  opacity: undefined,
@@ -251,7 +229,7 @@ async function experimentInit() {
     name: 'text_total_earn',
     text: '',
     font: 'Times New Roman',
-    units: undefined, 
+    units: 'pix', 
     pos: [960, (- 350)], draggable: false, height: 50.0,  wrapWidth: undefined, ori: 0.0,
     languageStyle: 'LTR',
     color: new util.Color((-1.0000, -1.0000, -1.0000)),  opacity: undefined,
@@ -298,8 +276,6 @@ async function experimentInit() {
   return Scheduler.Event.NEXT;
 }
 
-
-var blocks;
 function blocksLoopBegin(blocksLoopScheduler, snapshot) {
   return async function() {
     TrialHandler.fromSnapshot(snapshot); // update internal variables (.thisN etc) of the loop
@@ -337,8 +313,6 @@ function blocksLoopBegin(blocksLoopScheduler, snapshot) {
   }
 }
 
-
-var trials;
 function trialsLoopBegin(trialsLoopScheduler, snapshot) {
   return async function() {
     TrialHandler.fromSnapshot(snapshot); // update internal variables (.thisN etc) of the loop
@@ -372,7 +346,6 @@ function trialsLoopBegin(trialsLoopScheduler, snapshot) {
   }
 }
 
-
 async function trialsLoopEnd() {
   // terminate loop
   psychoJS.experiment.removeLoop(trials);
@@ -383,7 +356,6 @@ async function trialsLoopEnd() {
     currentLoop = psychoJS.experiment;  // so we use addData from the experiment
   return Scheduler.Event.NEXT;
 }
-
 
 function trialsLoopEndIteration(scheduler, snapshot) {
   // ------Prepare for next entry------
@@ -404,7 +376,6 @@ function trialsLoopEndIteration(scheduler, snapshot) {
   };
 }
 
-
 async function blocksLoopEnd() {
   // terminate loop
   psychoJS.experiment.removeLoop(blocks);
@@ -415,7 +386,6 @@ async function blocksLoopEnd() {
     currentLoop = psychoJS.experiment;  // so we use addData from the experiment
   return Scheduler.Event.NEXT;
 }
-
 
 function blocksLoopEndIteration(scheduler, snapshot) {
   // ------Prepare for next entry------
@@ -436,14 +406,6 @@ function blocksLoopEndIteration(scheduler, snapshot) {
   };
 }
 
-
-var t;
-var frameN;
-var continueRoutine;
-var routineForceEnded;
-var changethisMaxDurationReached;
-var changethisMaxDuration;
-var changethisComponents;
 function changethisRoutineBegin(snapshot) {
   return async function () {
     TrialHandler.fromSnapshot(snapshot); // ensure that .thisN vals are up to date
@@ -473,8 +435,6 @@ function changethisRoutineBegin(snapshot) {
   }
 }
 
-
-var frameRemains;
 function changethisRoutineEachFrame() {
   return async function () {
     //--- Loop for each frame of Routine 'changethis' ---
@@ -534,7 +494,6 @@ function changethisRoutineEachFrame() {
   };
 }
 
-
 function changethisRoutineEnd(snapshot) {
   return async function () {
     //--- Ending Routine 'changethis' ---
@@ -558,19 +517,6 @@ function changethisRoutineEnd(snapshot) {
   }
 }
 
-
-var trialMaxDurationReached;
-var half_len_balloon;
-var size_balloon;
-var n_pump;
-var resp_old;
-var resp_new;
-var explode_list;
-var listlindex;
-var _key_resp_1_allKeys;
-var trialMaxDuration;
-var trialStartWinParams;
-var trialComponents;
 function trialRoutineBegin(snapshot) {
   return async function () {
     TrialHandler.fromSnapshot(snapshot); // ensure that .thisN vals are up to date
@@ -597,13 +543,15 @@ function trialRoutineBegin(snapshot) {
                     return s;
             }
     
-            half_len_balloon = 20;
+            import * as random from 'random';
+    half_len_balloon = 20;
     size_balloon = [(2 * half_len_balloon), (2 * half_len_balloon)];
     n_pump = 0;
     resp_old = [];
     resp_new = [];
     explode_list = list(util.range(1, (explode_range + 1)));
     Math.random.shuffle(explode_list);
+    util.shuffle(explode_list);
     listlindex = util.index(explode_list, 1);
     
     key_resp_1.keys = undefined;
@@ -643,9 +591,6 @@ function trialRoutineBegin(snapshot) {
   }
 }
 
-
-var n_index;
-var explode_or_not;
 function trialRoutineEachFrame() {
   return async function () {
     //--- Loop for each frame of Routine 'trial' ---
@@ -864,9 +809,6 @@ function trialRoutineEachFrame() {
   };
 }
 
-
-var t_last_balloon;
-var t_total_earn;
 function trialRoutineEnd(snapshot) {
   return async function () {
     //--- Ending Routine 'trial' ---
@@ -916,11 +858,6 @@ function trialRoutineEnd(snapshot) {
   }
 }
 
-
-var resultMaxDurationReached;
-var maxDurationReached;
-var resultMaxDuration;
-var resultComponents;
 function resultRoutineBegin(snapshot) {
   return async function () {
     TrialHandler.fromSnapshot(snapshot); // ensure that .thisN vals are up to date
@@ -954,7 +891,6 @@ function resultRoutineBegin(snapshot) {
     return Scheduler.Event.NEXT;
   }
 }
-
 
 function resultRoutineEachFrame() {
   return async function () {
@@ -1021,7 +957,6 @@ function resultRoutineEachFrame() {
   };
 }
 
-
 function resultRoutineEnd(snapshot) {
   return async function () {
     //--- Ending Routine 'result' ---
@@ -1042,10 +977,6 @@ function resultRoutineEnd(snapshot) {
   }
 }
 
-
-var restMaxDurationReached;
-var restMaxDuration;
-var restComponents;
 function restRoutineBegin(snapshot) {
   return async function () {
     TrialHandler.fromSnapshot(snapshot); // ensure that .thisN vals are up to date
@@ -1076,7 +1007,6 @@ function restRoutineBegin(snapshot) {
     return Scheduler.Event.NEXT;
   }
 }
-
 
 function restRoutineEachFrame() {
   return async function () {
@@ -1137,7 +1067,6 @@ function restRoutineEachFrame() {
   };
 }
 
-
 function restRoutineEnd(snapshot) {
   return async function () {
     //--- Ending Routine 'rest' ---
@@ -1158,14 +1087,12 @@ function restRoutineEnd(snapshot) {
   }
 }
 
-
 function importConditions(currentLoop) {
   return async function () {
     psychoJS.importAttributes(currentLoop.getCurrentTrial());
     return Scheduler.Event.NEXT;
     };
 }
-
 
 async function quitPsychoJS(message, isCompleted) {
   // Check for and save orphaned data
