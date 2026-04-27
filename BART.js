@@ -33,6 +33,22 @@ let expInfo = {
 let PILOTING = util.getUrlParameters().has('__pilotToken');
 
 // Start code blocks for 'Before Experiment'
+// Run 'Before Experiment' code from code_trial
+
+var new_lst;
+var n;
+function shuffle_list(lst) {
+    var n, new_lst, rand_idx;
+    new_lst = lst.copy();
+    n = new_lst.length;
+    for (var i, _pj_c = 0, _pj_a = util.range((n - 1), 0, (- 1)), _pj_b = _pj_a.length; (_pj_c < _pj_b); _pj_c += 1) {
+        i = _pj_a[_pj_c];
+        rand_idx = (Math.abs(hash((id(object()) + i))) % (i + 1));
+        [new_lst[i], new_lst[rand_idx]] = [new_lst[rand_idx], new_lst[i]];
+    }
+    return new_lst;
+}
+
 // init psychoJS:
 const psychoJS = new PsychoJS({
   debug: true
@@ -93,6 +109,9 @@ psychoJS.start({
 
 psychoJS.experimentLogger.setLevel(core.Logger.ServerLevel.INFO);
 
+
+var currentLoop;
+var frameDur;
 async function updateInfo() {
   currentLoop = psychoJS.experiment;  // right now there are no loops
   expInfo['date'] = util.MonotonicClock.getDateStr();  // add a simple timestamp
@@ -120,6 +139,25 @@ async function updateInfo() {
   return Scheduler.Event.NEXT;
 }
 
+
+var changethisClock;
+var text_start;
+var trialClock;
+var fix;
+var key_resp_1;
+var pump;
+var collect;
+var balloon;
+var last_balloon;
+var total_earn;
+var text_last_balloon;
+var text_total_earn;
+var resultClock;
+var explode;
+var restClock;
+var fix_rest;
+var globalClock;
+var routineTimer;
 async function experimentInit() {
   // Initialize components for Routine "changethis"
   changethisClock = new util.Clock();
@@ -284,6 +322,8 @@ async function experimentInit() {
   return Scheduler.Event.NEXT;
 }
 
+
+var blocks;
 function blocksLoopBegin(blocksLoopScheduler, snapshot) {
   return async function() {
     TrialHandler.fromSnapshot(snapshot); // update internal variables (.thisN etc) of the loop
@@ -320,6 +360,8 @@ function blocksLoopBegin(blocksLoopScheduler, snapshot) {
   }
 }
 
+
+var trials;
 function trialsLoopBegin(trialsLoopScheduler, snapshot) {
   return async function() {
     TrialHandler.fromSnapshot(snapshot); // update internal variables (.thisN etc) of the loop
@@ -352,6 +394,7 @@ function trialsLoopBegin(trialsLoopScheduler, snapshot) {
   }
 }
 
+
 async function trialsLoopEnd() {
   // terminate loop
   psychoJS.experiment.removeLoop(trials);
@@ -362,6 +405,7 @@ async function trialsLoopEnd() {
     currentLoop = psychoJS.experiment;  // so we use addData from the experiment
   return Scheduler.Event.NEXT;
 }
+
 
 function trialsLoopEndIteration(scheduler, snapshot) {
   // ------Prepare for next entry------
@@ -382,6 +426,7 @@ function trialsLoopEndIteration(scheduler, snapshot) {
   };
 }
 
+
 async function blocksLoopEnd() {
   // terminate loop
   psychoJS.experiment.removeLoop(blocks);
@@ -392,6 +437,7 @@ async function blocksLoopEnd() {
     currentLoop = psychoJS.experiment;  // so we use addData from the experiment
   return Scheduler.Event.NEXT;
 }
+
 
 function blocksLoopEndIteration(scheduler, snapshot) {
   // ------Prepare for next entry------
@@ -412,6 +458,14 @@ function blocksLoopEndIteration(scheduler, snapshot) {
   };
 }
 
+
+var t;
+var frameN;
+var continueRoutine;
+var routineForceEnded;
+var changethisMaxDurationReached;
+var changethisMaxDuration;
+var changethisComponents;
 function changethisRoutineBegin(snapshot) {
   return async function () {
     TrialHandler.fromSnapshot(snapshot); // ensure that .thisN vals are up to date
@@ -440,6 +494,8 @@ function changethisRoutineBegin(snapshot) {
   }
 }
 
+
+var frameRemains;
 function changethisRoutineEachFrame() {
   return async function () {
     //--- Loop for each frame of Routine 'changethis' ---
@@ -499,6 +555,7 @@ function changethisRoutineEachFrame() {
   };
 }
 
+
 function changethisRoutineEnd(snapshot) {
   return async function () {
     //--- Ending Routine 'changethis' ---
@@ -522,6 +579,19 @@ function changethisRoutineEnd(snapshot) {
   }
 }
 
+
+var trialMaxDurationReached;
+var half_len_balloon;
+var size_balloon;
+var n_pump;
+var resp_old;
+var resp_new;
+var explode_list;
+var listindex;
+var _key_resp_1_allKeys;
+var trialMaxDuration;
+var trialStartWinParams;
+var trialComponents;
 function trialRoutineBegin(snapshot) {
   return async function () {
     TrialHandler.fromSnapshot(snapshot); // ensure that .thisN vals are up to date
@@ -548,16 +618,14 @@ function trialRoutineBegin(snapshot) {
                     return s;
             }
     
-            import * as random from 'random';
-    half_len_balloon = 20;
+            half_len_balloon = 20;
     size_balloon = [(2 * half_len_balloon), (2 * half_len_balloon)];
     n_pump = 0;
     resp_old = [];
     resp_new = [];
     explode_list = list(util.range(1, (explode_range + 1)));
-    Math.random.shuffle(explode_list);
-    util.shuffle(explode_list);
-    listlindex = util.index(explode_list, 1);
+    explode_list = shuffle_list(explode_list);
+    listindex = util.index(explode_list, 1);
     
     key_resp_1.keys = undefined;
     key_resp_1.rt = undefined;
@@ -595,6 +663,8 @@ function trialRoutineBegin(snapshot) {
   }
 }
 
+
+var explode_or_not;
 function trialRoutineEachFrame() {
   return async function () {
     //--- Loop for each frame of Routine 'trial' ---
@@ -607,8 +677,7 @@ function trialRoutineEachFrame() {
     if ((resp_new !== resp_old)) {
         if ((resp_new.slice((- 1))[0] === "j")) {
             n_pump += 1;
-            n_index = (n_pump - 1);
-            if (((explode_list[n_index] === 1) || (n_pump === len_max))) {
+            if (((n_pump === (listindex + 1)) || (n_pump === len_max))) {
                 explode_or_not = 1;
                 continueRoutine = false;
             } else {
@@ -813,6 +882,9 @@ function trialRoutineEachFrame() {
   };
 }
 
+
+var t_last_balloon;
+var t_total_earn;
 function trialRoutineEnd(snapshot) {
   return async function () {
     //--- Ending Routine 'trial' ---
@@ -828,7 +900,7 @@ function trialRoutineEnd(snapshot) {
     psychoJS.window.backgroundFit = trialStartWinParams['backgroundFit'];
     // Run 'End Routine' code from code_trial
     psychoJS.experiment.addData("color_balloon", color_balloon);
-    psychoJS.experiment.addData("listlindex", listlindex);
+    psychoJS.experiment.addData("listindex", listindex);
     psychoJS.experiment.addData("n_pump", n_pump);
     psychoJS.experiment.addData("explode_or_not", explode_or_not);
     psychoJS.experiment.addData("total_money", money);
@@ -862,6 +934,11 @@ function trialRoutineEnd(snapshot) {
   }
 }
 
+
+var resultMaxDurationReached;
+var maxDurationReached;
+var resultMaxDuration;
+var resultComponents;
 function resultRoutineBegin(snapshot) {
   return async function () {
     TrialHandler.fromSnapshot(snapshot); // ensure that .thisN vals are up to date
@@ -876,9 +953,6 @@ function resultRoutineBegin(snapshot) {
     routineTimer.reset();
     resultMaxDurationReached = false;
     // update component parameters for each repeat
-    // Run 'Begin Routine' code from code_explode
-    console.log("explode");
-    
     psychoJS.experiment.addData('result.started', globalClock.getTime());
     // skip this Routine if its 'Skip if' condition is True
     continueRoutine = continueRoutine && !((explode_or_not == 0));
@@ -894,6 +968,7 @@ function resultRoutineBegin(snapshot) {
     return Scheduler.Event.NEXT;
   }
 }
+
 
 function resultRoutineEachFrame() {
   return async function () {
@@ -960,6 +1035,7 @@ function resultRoutineEachFrame() {
   };
 }
 
+
 function resultRoutineEnd(snapshot) {
   return async function () {
     //--- Ending Routine 'result' ---
@@ -980,6 +1056,10 @@ function resultRoutineEnd(snapshot) {
   }
 }
 
+
+var restMaxDurationReached;
+var restMaxDuration;
+var restComponents;
 function restRoutineBegin(snapshot) {
   return async function () {
     TrialHandler.fromSnapshot(snapshot); // ensure that .thisN vals are up to date
@@ -1009,6 +1089,7 @@ function restRoutineBegin(snapshot) {
     return Scheduler.Event.NEXT;
   }
 }
+
 
 function restRoutineEachFrame() {
   return async function () {
@@ -1069,6 +1150,7 @@ function restRoutineEachFrame() {
   };
 }
 
+
 function restRoutineEnd(snapshot) {
   return async function () {
     //--- Ending Routine 'rest' ---
@@ -1089,12 +1171,14 @@ function restRoutineEnd(snapshot) {
   }
 }
 
+
 function importConditions(currentLoop) {
   return async function () {
     psychoJS.importAttributes(currentLoop.getCurrentTrial());
     return Scheduler.Event.NEXT;
     };
 }
+
 
 async function quitPsychoJS(message, isCompleted) {
   // Check for and save orphaned data
