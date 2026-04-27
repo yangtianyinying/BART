@@ -25,22 +25,6 @@ let expInfo = {
 let PILOTING = util.getUrlParameters().has('__pilotToken');
 
 // Start code blocks for 'Before Experiment'
-// Run 'Before Experiment' code from code_trial
-
-var new_lst;
-var n;
-function shuffle_list(lst) {
-    var n, new_lst, rand_idx;
-    new_lst = lst.copy();
-    n = new_lst.length;
-    for (var i, _pj_c = 0, _pj_a = util.range((n - 1), 0, (- 1)), _pj_b = _pj_a.length; (_pj_c < _pj_b); _pj_c += 1) {
-        i = _pj_a[_pj_c];
-        rand_idx = (Math.abs(hash((id(object()) + i))) % (i + 1));
-        [new_lst[i], new_lst[rand_idx]] = [new_lst[rand_idx], new_lst[i]];
-    }
-    return new_lst;
-}
-
 // init psychoJS:
 const psychoJS = new PsychoJS({
   debug: true
@@ -50,7 +34,7 @@ const psychoJS = new PsychoJS({
 psychoJS.openWindow({
   fullscr: true,
   color: new util.Color((-1.0000, -1.0000, -1.0000)),
-  units: 'pix',
+  units: 'height',
   waitBlanking: true,
   backgroundImage: '',
   backgroundFit: 'none',
@@ -158,8 +142,8 @@ async function experimentInit() {
     name: 'text_start',
     text: '',
     font: 'Times New Roman',
-    units: 'pix', 
-    pos: [0, 0], draggable: false, height: 70.0,  wrapWidth: 0.0, ori: 0.0,
+    units: undefined, 
+    pos: [0, 0], draggable: false, height: 0.1,  wrapWidth: undefined, ori: 0.0,
     languageStyle: 'LTR',
     color: new util.Color('white'),  opacity: undefined,
     depth: -1.0 
@@ -168,8 +152,8 @@ async function experimentInit() {
   // Initialize components for Routine "trial"
   trialClock = new util.Clock();
   fix = new visual.ShapeStim ({
-    win: psychoJS.window, name: 'fix', units : 'pix', 
-    vertices: 'cross', size:[30, 30],
+    win: psychoJS.window, name: 'fix', 
+    vertices: 'cross', size:[0.05, 0.05],
     ori: 0.0, 
     pos: [0, 0], 
     draggable: false, 
@@ -187,37 +171,37 @@ async function experimentInit() {
   
   pump = new visual.ImageStim({
     win : psychoJS.window,
-    name : 'pump', units : 'pix', 
+    name : 'pump', units : undefined, 
     image : 'pump.png', mask : undefined,
     anchor : 'bottom-center',
     ori : 0.0, 
-    pos : [0, (- 700)], 
+    pos : [0, (- 0.45)], 
     draggable: false,
-    size : [441, 300],
+    size : [0.3, 0.2],
     color : new util.Color([1,1,1]), opacity : undefined,
     flipHoriz : false, flipVert : false,
     texRes : 128.0, interpolate : true, depth : -3.0 
   });
   collect = new visual.ImageStim({
     win : psychoJS.window,
-    name : 'collect', units : 'pix', 
+    name : 'collect', units : undefined, 
     image : 'collect.png', mask : undefined,
-    anchor : 'bottom-center',
+    anchor : 'bottom-left',
     ori : 0.0, 
-    pos : [(- 900), (- 700)], 
+    pos : [(- 0.5), (- 0.45)], 
     draggable: false,
-    size : [441, 280],
+    size : [0.3, 0.18],
     color : new util.Color([1,1,1]), opacity : undefined,
     flipHoriz : false, flipVert : false,
     texRes : 128.0, interpolate : true, depth : -4.0 
   });
   balloon = new visual.ImageStim({
     win : psychoJS.window,
-    name : 'balloon', units : 'pix', 
+    name : 'balloon', units : undefined, 
     image : 'balloon.png', mask : undefined,
     anchor : 'bottom-center',
     ori : 0.0, 
-    pos : [0, (- 400)], 
+    pos : [0, (- 0.25)], 
     draggable: false,
     size : 1.0,
     color : new util.Color('white'), opacity : undefined,
@@ -226,26 +210,26 @@ async function experimentInit() {
   });
   last_balloon = new visual.ImageStim({
     win : psychoJS.window,
-    name : 'last_balloon', units : 'pix', 
+    name : 'last_balloon', units : undefined, 
     image : 'last_balloon.png', mask : undefined,
     anchor : 'center',
     ori : 0.0, 
-    pos : [900, (- 600)], 
+    pos : [0.375, (- 0.35)], 
     draggable: false,
-    size : [540, 200],
+    size : [0.235, 0.1],
     color : new util.Color([1,1,1]), opacity : undefined,
     flipHoriz : false, flipVert : false,
     texRes : 128.0, interpolate : true, depth : -6.0 
   });
   total_earn = new visual.ImageStim({
     win : psychoJS.window,
-    name : 'total_earn', units : 'pix', 
+    name : 'total_earn', units : undefined, 
     image : 'total_earn.png', mask : undefined,
     anchor : 'center',
     ori : 0.0, 
-    pos : [900, (- 350)], 
+    pos : [0.375, (- 0.2)], 
     draggable: false,
-    size : [540, 200],
+    size : [0.235, 0.1],
     color : new util.Color([1,1,1]), opacity : undefined,
     flipHoriz : false, flipVert : false,
     texRes : 128.0, interpolate : true, depth : -7.0 
@@ -255,8 +239,8 @@ async function experimentInit() {
     name: 'text_last_balloon',
     text: '',
     font: 'Times New Roman',
-    units: 'pix', 
-    pos: [960, (- 600)], draggable: false, height: 50.0,  wrapWidth: undefined, ori: 0.0,
+    units: undefined, 
+    pos: [0.42, (- 0.35)], draggable: false, height: 0.03,  wrapWidth: undefined, ori: 0.0,
     languageStyle: 'LTR',
     color: new util.Color((-1.0000, -1.0000, -1.0000)),  opacity: undefined,
     depth: -8.0 
@@ -267,8 +251,8 @@ async function experimentInit() {
     name: 'text_total_earn',
     text: '',
     font: 'Times New Roman',
-    units: 'pix', 
-    pos: [960, (- 350)], draggable: false, height: 50.0,  wrapWidth: undefined, ori: 0.0,
+    units: undefined, 
+    pos: [0.42, (- 0.2)], draggable: false, height: 0.03,  wrapWidth: undefined, ori: 0.0,
     languageStyle: 'LTR',
     color: new util.Color((-1.0000, -1.0000, -1.0000)),  opacity: undefined,
     depth: -9.0 
@@ -278,7 +262,7 @@ async function experimentInit() {
   resultClock = new util.Clock();
   explode = new visual.ImageStim({
     win : psychoJS.window,
-    name : 'explode', units : 'pix', 
+    name : 'explode', units : undefined, 
     image : 'explode.png', mask : undefined,
     anchor : 'bottom-center',
     ori : 0.0, 
@@ -292,8 +276,8 @@ async function experimentInit() {
   // Initialize components for Routine "rest"
   restClock = new util.Clock();
   fix_rest = new visual.ShapeStim ({
-    win: psychoJS.window, name: 'fix_rest', units : 'pix', 
-    vertices: 'cross', size:[30, 30],
+    win: psychoJS.window, name: 'fix_rest', 
+    vertices: 'cross', size:[0.05, 0.05],
     ori: 0.0, 
     pos: [0, 0], 
     draggable: false, 
@@ -613,13 +597,13 @@ function trialRoutineBegin(snapshot) {
                     return s;
             }
     
-            half_len_balloon = 20;
+            half_len_balloon = half_len_balloon_begin;
     size_balloon = [(2 * half_len_balloon), (2 * half_len_balloon)];
     n_pump = 0;
     resp_old = [];
     resp_new = [];
     explode_list = list(util.range(1, (explode_range + 1)));
-    explode_list = shuffle_list(explode_list);
+    np.random.shuffle(explode_list);
     listindex = util.index(explode_list, 1);
     
     key_resp_1.keys = undefined;
@@ -978,7 +962,7 @@ function resultRoutineEachFrame() {
     // *explode* updates
     if (t >= 0 && explode.status === PsychoJS.Status.NOT_STARTED) {
       // update params
-      explode.setPos([0, (- 400)], false);
+      explode.setPos([0, (- 0.25)], false);
       explode.setSize(size_balloon, false);
       // keep track of start time/frame for later
       explode.tStart = t;  // (not accounting for frame time here)
@@ -991,7 +975,7 @@ function resultRoutineEachFrame() {
     // if explode is active this frame...
     if (explode.status === PsychoJS.Status.STARTED) {
       // update params
-      explode.setPos([0, (- 400)], false);
+      explode.setPos([0, (- 0.25)], false);
       explode.setSize(size_balloon, false);
     }
     

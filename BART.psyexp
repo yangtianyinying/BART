@@ -68,7 +68,7 @@
     <Param val="1000" valType="num" updates="None" name="plPupilRemoteTimeoutMs"/>
     <Param val="False" valType="bool" updates="None" name="plPupillometryOnly"/>
     <Param val="psychopy_iohub_surface" valType="str" updates="None" name="plSurfaceName"/>
-    <Param val="1" valType="code" updates="None" name="runMode"/>
+    <Param val="0" valType="code" updates="None" name="runMode"/>
     <Param val="False" valType="bool" updates="None" name="rush"/>
     <Param val="time" valType="str" updates="None" name="sortColumns"/>
     <Param val="" valType="str" updates="None" name="tbLicenseFile"/>
@@ -96,12 +96,12 @@
         <Param val="True" valType="bool" updates="None" name="useWindowParams"/>
       </RoutineSettingsComponent>
       <CodeComponent name="code_trial" plugin="None">
-        <Param val="def shuffle_list(lst):&amp;#10;    new_lst = lst.copy()&amp;#10;    n = len(new_lst)&amp;#10;    for i in range(n-1, 0, -1):&amp;#10;        rand_idx = abs(hash(id(object()) + i)) % (i + 1)&amp;#10;        new_lst[i], new_lst[rand_idx] = new_lst[rand_idx], new_lst[i]&amp;#10;    return new_lst" valType="extendedCode" updates="constant" name="Before Experiment"/>
-        <Param val="function shuffle_list(lst) {&amp;#10;    var n, new_lst, rand_idx;&amp;#10;    new_lst = lst.copy();&amp;#10;    n = new_lst.length;&amp;#10;    for (var i, _pj_c = 0, _pj_a = util.range((n - 1), 0, (- 1)), _pj_b = _pj_a.length; (_pj_c &lt; _pj_b); _pj_c += 1) {&amp;#10;        i = _pj_a[_pj_c];&amp;#10;        rand_idx = (Math.abs(hash((id(object()) + i))) % (i + 1));&amp;#10;        [new_lst[i], new_lst[rand_idx]] = [new_lst[rand_idx], new_lst[i]];&amp;#10;    }&amp;#10;    return new_lst;&amp;#10;}&amp;#10;" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
         <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
         <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
-        <Param val="&amp;#10;        // add-on: list(s: string): string[]&amp;#10;        function list(s) {&amp;#10;            // if s is a string, we return a list of its characters&amp;#10;            if (typeof s === 'string')&amp;#10;                return s.split('');&amp;#10;            else&amp;#10;                // otherwise we return s:&amp;#10;                return s;&amp;#10;        }&amp;#10;&amp;#10;        size_balloon = [(2 * half_len_balloon), (2 * half_len_balloon)];&amp;#10;n_pump = 0;&amp;#10;resp_old = [];&amp;#10;resp_new = [];&amp;#10;explode_list = list(util.range(1, (explode_range + 1)));&amp;#10;explode_list = shuffle_list(explode_list);&amp;#10;listindex = util.index(explode_list, 1);&amp;#10;" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
-        <Param val="size_balloon = (2*half_len_balloon,2*half_len_balloon)&amp;#10;n_pump = 0&amp;#10;resp_old=[]&amp;#10;resp_new=[]&amp;#10;explode_list=list(range(1,explode_range+1))&amp;#10;explode_list=shuffle_list(explode_list)&amp;#10;listindex=explode_list.index(1)" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="&amp;#10;        // add-on: list(s: string): string[]&amp;#10;        function list(s) {&amp;#10;            // if s is a string, we return a list of its characters&amp;#10;            if (typeof s === 'string')&amp;#10;                return s.split('');&amp;#10;            else&amp;#10;                // otherwise we return s:&amp;#10;                return s;&amp;#10;        }&amp;#10;&amp;#10;        half_len_balloon = half_len_balloon_begin;&amp;#10;size_balloon = [(2 * half_len_balloon), (2 * half_len_balloon)];&amp;#10;n_pump = 0;&amp;#10;resp_old = [];&amp;#10;resp_new = [];&amp;#10;explode_list = list(util.range(1, (explode_range + 1)));&amp;#10;np.random.shuffle(explode_list);&amp;#10;listindex = util.index(explode_list, 1);&amp;#10;" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="half_len_balloon = half_len_balloon_begin&amp;#10;size_balloon = (2*half_len_balloon,2*half_len_balloon)&amp;#10;n_pump = 0&amp;#10;resp_old=[]&amp;#10;resp_new=[]&amp;#10;explode_list=list(range(1,explode_range+1))&amp;#10;np.random.shuffle(explode_list)&amp;#10;listindex=explode_list.index(1)" valType="extendedCode" updates="constant" name="Begin Routine"/>
         <Param val="Auto-&gt;JS" valType="str" updates="None" name="Code Type"/>
         <Param val="resp_new = key_resp_1.keys&amp;#10;if resp_new != resp_old:&amp;#10;    if resp_new[-1] =='j':&amp;#10;        n_pump += 1&amp;#10;        if n_pump == listindex+1 or n_pump == len_max:&amp;#10;            explode_or_not = 1&amp;#10;            continueRoutine = False&amp;#10;        else:&amp;#10;            half_len_balloon += len_per_pump&amp;#10;            size_balloon = (2*half_len_balloon,2*half_len_balloon)&amp;#10;            explode_or_not = 0&amp;#10;    else:&amp;#10;        explode_or_not = 0&amp;#10;        continueRoutine = False&amp;#10;resp_old=key_resp_1.keys&amp;#10;&amp;#10;&amp;#10;" valType="extendedCode" updates="constant" name="Each Frame"/>
         <Param val="resp_new = key_resp_1.keys;&amp;#10;if ((resp_new !== resp_old)) {&amp;#10;    if ((resp_new.slice((- 1))[0] === &quot;j&quot;)) {&amp;#10;        n_pump += 1;&amp;#10;        if (((n_pump === (listindex + 1)) || (n_pump === len_max))) {&amp;#10;            explode_or_not = 1;&amp;#10;            continueRoutine = false;&amp;#10;        } else {&amp;#10;            half_len_balloon += len_per_pump;&amp;#10;            size_balloon = [(2 * half_len_balloon), (2 * half_len_balloon)];&amp;#10;            explode_or_not = 0;&amp;#10;        }&amp;#10;    } else {&amp;#10;        explode_or_not = 0;&amp;#10;        continueRoutine = false;&amp;#10;    }&amp;#10;}&amp;#10;resp_old = key_resp_1.keys;&amp;#10;" valType="extendedCode" updates="constant" name="Each JS Frame"/>
@@ -207,7 +207,7 @@
         <Param val="0" valType="num" updates="constant" name="ori"/>
         <Param val="(-0.5,-0.45)" valType="list" updates="constant" name="pos"/>
         <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(0.3,0.2)" valType="list" updates="constant" name="size"/>
+        <Param val="(0.3,0.18)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="$time_fix" valType="code" updates="None" name="startVal"/>
@@ -315,11 +315,11 @@
         <Param val="None" valType="str" updates="constant" name="flip"/>
         <Param val="Times New Roman" valType="str" updates="constant" name="font"/>
         <Param val="LTR" valType="str" updates="None" name="languageStyle"/>
-        <Param val="0.02" valType="num" updates="constant" name="letterHeight"/>
+        <Param val="0.03" valType="num" updates="constant" name="letterHeight"/>
         <Param val="text_last_balloon" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0.4,-0.35)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0.42,-0.35)" valType="list" updates="constant" name="pos"/>
         <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
@@ -342,11 +342,11 @@
         <Param val="None" valType="str" updates="constant" name="flip"/>
         <Param val="Times New Roman" valType="str" updates="constant" name="font"/>
         <Param val="LTR" valType="str" updates="None" name="languageStyle"/>
-        <Param val="0.02" valType="num" updates="constant" name="letterHeight"/>
+        <Param val="0.03" valType="num" updates="constant" name="letterHeight"/>
         <Param val="text_total_earn" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0.4,-0.20)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0.42,-0.20)" valType="list" updates="constant" name="pos"/>
         <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
@@ -572,7 +572,7 @@
       <CodeComponent name="code_changeme" plugin="None">
         <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
         <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
-        <Param val="##&amp;#10;##&amp;#10;##&amp;#10;## 可以对以下参数做修改以做全局调整&amp;#10;## 每个trial开始时注视点呈现时间（单位：秒）&amp;#10;time_fix = 1&amp;#10;## 每次爆炸后爆炸效果呈现时间（单位：秒）&amp;#10;time_explode = 1&amp;#10;## 每个block后注视点呈现时间（单位：秒）&amp;#10;time_fix_rest = 1&amp;#10;## 每次按键时气球往四周的涨幅（单位：屏幕高度百分比）&amp;#10;height_per_pump = 0.015&amp;#10;## 初始气球周围距中心的距离（单位：屏幕高度百分比）&amp;#10;half_len_balloon = 0.02&amp;#10;##&amp;#10;##&amp;#10;##&amp;#10;len_max = int(0.375/height_per_pump)&amp;#10;try:&amp;#10;    money&amp;#10;    block+=1&amp;#10;except NameError:&amp;#10;    money = 0&amp;#10;    block = 1&amp;#10;&amp;#10;t_start=f'block {block}'&amp;#10;t_last_balloon = f&quot;￥  {0.0:05.2f}&quot;&amp;#10;t_total_earn = f&quot;￥  {money:05.2f}&quot;&amp;#10;" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="##&amp;#10;##&amp;#10;##&amp;#10;## 可以对以下参数做修改以做全局调整&amp;#10;## 每个trial开始时注视点呈现时间（单位：秒）&amp;#10;time_fix = 1&amp;#10;## 每次爆炸后爆炸效果呈现时间（单位：秒）&amp;#10;time_explode = 1&amp;#10;## 每个block后注视点呈现时间（单位：秒）&amp;#10;time_fix_rest = 1&amp;#10;## 每次按键时气球往四周的涨幅（单位：屏幕高度百分比）&amp;#10;len_per_pump = 0.015&amp;#10;## 初始气球周围距中心的距离（单位：屏幕高度百分比）&amp;#10;half_len_balloon_begin= 0.02&amp;#10;##&amp;#10;##&amp;#10;##&amp;#10;len_max = int(0.375/len_per_pump)&amp;#10;try:&amp;#10;    money&amp;#10;    block+=1&amp;#10;except NameError:&amp;#10;    money = 0&amp;#10;    block = 1&amp;#10;&amp;#10;t_start=f'block {block}'&amp;#10;t_last_balloon = f&quot;￥  {0.0:05.2f}&quot;&amp;#10;t_total_earn = f&quot;￥  {money:05.2f}&quot;&amp;#10;" valType="extendedCode" updates="constant" name="Begin Experiment"/>
         <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
         <Param val="" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
         <Param val="" valType="extendedCode" updates="constant" name="Begin Routine"/>

@@ -1,8 +1,8 @@
-#!/usr/bin/env python
+﻿#!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
 This experiment was created using PsychoPy3 Experiment Builder (v2026.1.1),
-    on 四月 27, 2026, at 13:11
+    on 四月 27, 2026, at 13:26
 If you publish work using this script the most relevant publication is:
 
     Peirce J, Gray JR, Simpson S, MacAskill M, Höchenberger R, Sogo H, Kastman E, Lindeløv JK. (2019) 
@@ -32,14 +32,6 @@ import sys  # to get file system encoding
 
 from psychopy.hardware import keyboard
 
-# Run 'Before Experiment' code from code_trial
-def shuffle_list(lst):
-    new_lst = lst.copy()
-    n = len(new_lst)
-    for i in range(n-1, 0, -1):
-        rand_idx = abs(hash(id(object()) + i)) % (i + 1)
-        new_lst[i], new_lst[rand_idx] = new_lst[rand_idx], new_lst[i]
-    return new_lst
 # --- Setup global variables (available in all functions) ---
 # create a device manager to handle hardware (keyboards, mice, mirophones, speakers, etc.)
 deviceManager = hardware.DeviceManager()
@@ -399,13 +391,13 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     ## 每个block后注视点呈现时间（单位：秒）
     time_fix_rest = 1
     ## 每次按键时气球往四周的涨幅（单位：屏幕高度百分比）
-    height_per_pump = 0.015
+    len_per_pump = 0.015
     ## 初始气球周围距中心的距离（单位：屏幕高度百分比）
-    half_len_balloon = 0.02
+    half_len_balloon_begin= 0.02
     ##
     ##
     ##
-    len_max = int(0.375/height_per_pump)
+    len_max = int(0.375/len_per_pump)
     try:
         money
         block+=1
@@ -446,7 +438,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         win=win,
         name='collect', 
         image='collect.png', mask=None, anchor='bottom-left',
-        ori=0.0, pos=(-0.5,-0.45), draggable=False, size=(0.3,0.2),
+        ori=0.0, pos=(-0.5,-0.45), draggable=False, size=(0.3,0.18),
         color=[1,1,1], colorSpace='rgb', opacity=None,
         flipHoriz=False, flipVert=False,
         texRes=128.0, interpolate=True, depth=-4.0)
@@ -477,14 +469,14 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     text_last_balloon = visual.TextStim(win=win, name='text_last_balloon',
         text='',
         font='Times New Roman',
-        pos=(0.4,-0.35), draggable=False, height=0.02, wrapWidth=None, ori=0.0, 
+        pos=(0.42,-0.35), draggable=False, height=0.03, wrapWidth=None, ori=0.0, 
         color=(-1.0000, -1.0000, -1.0000), colorSpace='rgb', opacity=None, 
         languageStyle='LTR',
         depth=-8.0);
     text_total_earn = visual.TextStim(win=win, name='text_total_earn',
         text='',
         font='Times New Roman',
-        pos=(0.4,-0.20), draggable=False, height=0.02, wrapWidth=None, ori=0.0, 
+        pos=(0.42,-0.20), draggable=False, height=0.03, wrapWidth=None, ori=0.0, 
         color=(-1.0000, -1.0000, -1.0000), colorSpace='rgb', opacity=None, 
         languageStyle='LTR',
         depth=-9.0);
@@ -749,12 +741,13 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             continueRoutine = True
             # update component parameters for each repeat
             # Run 'Begin Routine' code from code_trial
+            half_len_balloon = half_len_balloon_begin
             size_balloon = (2*half_len_balloon,2*half_len_balloon)
             n_pump = 0
             resp_old=[]
             resp_new=[]
             explode_list=list(range(1,explode_range+1))
-            explode_list=shuffle_list(explode_list)
+            np.random.shuffle(explode_list)
             listindex=explode_list.index(1)
             # create starting attributes for key_resp_1
             key_resp_1.keys = []
