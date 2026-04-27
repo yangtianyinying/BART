@@ -23,7 +23,7 @@
     <Param val="1" valType="num" updates="None" name="Screen"/>
     <Param val="True" valType="bool" updates="None" name="Show info dlg"/>
     <Param val="False" valType="bool" updates="None" name="Show mouse"/>
-    <Param val="pix" valType="str" updates="None" name="Units"/>
+    <Param val="height" valType="str" updates="None" name="Units"/>
     <Param val="" valType="str" updates="None" name="Use version"/>
     <Param val="(1024, 768)" valType="list" updates="None" name="Window size (pixels)"/>
     <Param val="none" valType="str" updates="None" name="backgroundFit"/>
@@ -68,7 +68,7 @@
     <Param val="1000" valType="num" updates="None" name="plPupilRemoteTimeoutMs"/>
     <Param val="False" valType="bool" updates="None" name="plPupillometryOnly"/>
     <Param val="psychopy_iohub_surface" valType="str" updates="None" name="plSurfaceName"/>
-    <Param val="0" valType="code" updates="None" name="runMode"/>
+    <Param val="1" valType="code" updates="None" name="runMode"/>
     <Param val="False" valType="bool" updates="None" name="rush"/>
     <Param val="time" valType="str" updates="None" name="sortColumns"/>
     <Param val="" valType="str" updates="None" name="tbLicenseFile"/>
@@ -100,8 +100,8 @@
         <Param val="function shuffle_list(lst) {&amp;#10;    var n, new_lst, rand_idx;&amp;#10;    new_lst = lst.copy();&amp;#10;    n = new_lst.length;&amp;#10;    for (var i, _pj_c = 0, _pj_a = util.range((n - 1), 0, (- 1)), _pj_b = _pj_a.length; (_pj_c &lt; _pj_b); _pj_c += 1) {&amp;#10;        i = _pj_a[_pj_c];&amp;#10;        rand_idx = (Math.abs(hash((id(object()) + i))) % (i + 1));&amp;#10;        [new_lst[i], new_lst[rand_idx]] = [new_lst[rand_idx], new_lst[i]];&amp;#10;    }&amp;#10;    return new_lst;&amp;#10;}&amp;#10;" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
         <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
         <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
-        <Param val="&amp;#10;        // add-on: list(s: string): string[]&amp;#10;        function list(s) {&amp;#10;            // if s is a string, we return a list of its characters&amp;#10;            if (typeof s === 'string')&amp;#10;                return s.split('');&amp;#10;            else&amp;#10;                // otherwise we return s:&amp;#10;                return s;&amp;#10;        }&amp;#10;&amp;#10;        half_len_balloon = 20;&amp;#10;size_balloon = [(2 * half_len_balloon), (2 * half_len_balloon)];&amp;#10;n_pump = 0;&amp;#10;resp_old = [];&amp;#10;resp_new = [];&amp;#10;explode_list = list(util.range(1, (explode_range + 1)));&amp;#10;explode_list = shuffle_list(explode_list);&amp;#10;listindex = util.index(explode_list, 1);&amp;#10;" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
-        <Param val="half_len_balloon = 20&amp;#10;size_balloon = (2*half_len_balloon,2*half_len_balloon)&amp;#10;n_pump = 0&amp;#10;resp_old=[]&amp;#10;resp_new=[]&amp;#10;explode_list=list(range(1,explode_range+1))&amp;#10;explode_list=shuffle_list(explode_list)&amp;#10;listindex=explode_list.index(1)" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="&amp;#10;        // add-on: list(s: string): string[]&amp;#10;        function list(s) {&amp;#10;            // if s is a string, we return a list of its characters&amp;#10;            if (typeof s === 'string')&amp;#10;                return s.split('');&amp;#10;            else&amp;#10;                // otherwise we return s:&amp;#10;                return s;&amp;#10;        }&amp;#10;&amp;#10;        size_balloon = [(2 * half_len_balloon), (2 * half_len_balloon)];&amp;#10;n_pump = 0;&amp;#10;resp_old = [];&amp;#10;resp_new = [];&amp;#10;explode_list = list(util.range(1, (explode_range + 1)));&amp;#10;explode_list = shuffle_list(explode_list);&amp;#10;listindex = util.index(explode_list, 1);&amp;#10;" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="size_balloon = (2*half_len_balloon,2*half_len_balloon)&amp;#10;n_pump = 0&amp;#10;resp_old=[]&amp;#10;resp_new=[]&amp;#10;explode_list=list(range(1,explode_range+1))&amp;#10;explode_list=shuffle_list(explode_list)&amp;#10;listindex=explode_list.index(1)" valType="extendedCode" updates="constant" name="Begin Routine"/>
         <Param val="Auto-&gt;JS" valType="str" updates="None" name="Code Type"/>
         <Param val="resp_new = key_resp_1.keys&amp;#10;if resp_new != resp_old:&amp;#10;    if resp_new[-1] =='j':&amp;#10;        n_pump += 1&amp;#10;        if n_pump == listindex+1 or n_pump == len_max:&amp;#10;            explode_or_not = 1&amp;#10;            continueRoutine = False&amp;#10;        else:&amp;#10;            half_len_balloon += len_per_pump&amp;#10;            size_balloon = (2*half_len_balloon,2*half_len_balloon)&amp;#10;            explode_or_not = 0&amp;#10;    else:&amp;#10;        explode_or_not = 0&amp;#10;        continueRoutine = False&amp;#10;resp_old=key_resp_1.keys&amp;#10;&amp;#10;&amp;#10;" valType="extendedCode" updates="constant" name="Each Frame"/>
         <Param val="resp_new = key_resp_1.keys;&amp;#10;if ((resp_new !== resp_old)) {&amp;#10;    if ((resp_new.slice((- 1))[0] === &quot;j&quot;)) {&amp;#10;        n_pump += 1;&amp;#10;        if (((n_pump === (listindex + 1)) || (n_pump === len_max))) {&amp;#10;            explode_or_not = 1;&amp;#10;            continueRoutine = false;&amp;#10;        } else {&amp;#10;            half_len_balloon += len_per_pump;&amp;#10;            size_balloon = [(2 * half_len_balloon), (2 * half_len_balloon)];&amp;#10;            explode_or_not = 0;&amp;#10;        }&amp;#10;    } else {&amp;#10;        explode_or_not = 0;&amp;#10;        continueRoutine = false;&amp;#10;    }&amp;#10;}&amp;#10;resp_old = key_resp_1.keys;&amp;#10;" valType="extendedCode" updates="constant" name="Each JS Frame"/>
@@ -130,14 +130,14 @@
         <Param val="(0,0)" valType="list" updates="constant" name="pos"/>
         <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="cross" valType="str" updates="None" name="shape"/>
-        <Param val="(30,30)" valType="list" updates="constant" name="size"/>
+        <Param val="(0.05,0.05)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="0" valType="code" updates="None" name="startVal"/>
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="$time_fix" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="pix" valType="str" updates="None" name="units"/>
+        <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="" valType="list" updates="constant" name="vertices"/>
       </PolygonComponent>
@@ -176,9 +176,9 @@
         <Param val="pump" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0,-700)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0,-0.45)" valType="list" updates="constant" name="pos"/>
         <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(441,300)" valType="list" updates="constant" name="size"/>
+        <Param val="(0.3,0.2)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="$time_fix" valType="code" updates="None" name="startVal"/>
@@ -186,11 +186,11 @@
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
         <Param val="128" valType="num" updates="constant" name="texture resolution"/>
-        <Param val="pix" valType="str" updates="None" name="units"/>
+        <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
       </ImageComponent>
       <ImageComponent name="collect" plugin="None">
-        <Param val="bottom-center" valType="str" updates="constant" name="anchor"/>
+        <Param val="bottom-left" valType="str" updates="constant" name="anchor"/>
         <Param val="$[1,1,1]" valType="color" updates="constant" name="color"/>
         <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
         <Param val="1" valType="num" updates="constant" name="contrast"/>
@@ -205,9 +205,9 @@
         <Param val="collect" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(-900,-700)" valType="list" updates="constant" name="pos"/>
+        <Param val="(-0.5,-0.45)" valType="list" updates="constant" name="pos"/>
         <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(441,280)" valType="list" updates="constant" name="size"/>
+        <Param val="(0.3,0.2)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="$time_fix" valType="code" updates="None" name="startVal"/>
@@ -215,7 +215,7 @@
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
         <Param val="128" valType="num" updates="constant" name="texture resolution"/>
-        <Param val="pix" valType="str" updates="None" name="units"/>
+        <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
       </ImageComponent>
       <ImageComponent name="balloon" plugin="None">
@@ -234,7 +234,7 @@
         <Param val="balloon" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0,-400)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0,-0.25)" valType="list" updates="constant" name="pos"/>
         <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="size_balloon" valType="list" updates="set every frame" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
@@ -244,7 +244,7 @@
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
         <Param val="128" valType="num" updates="constant" name="texture resolution"/>
-        <Param val="pix" valType="str" updates="None" name="units"/>
+        <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
       </ImageComponent>
       <ImageComponent name="last_balloon" plugin="None">
@@ -263,9 +263,9 @@
         <Param val="last_balloon" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(900,-600)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0.375,-0.35)" valType="list" updates="constant" name="pos"/>
         <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(540,200)" valType="list" updates="constant" name="size"/>
+        <Param val="(0.235,0.1)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="$time_fix" valType="code" updates="None" name="startVal"/>
@@ -273,7 +273,7 @@
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
         <Param val="128" valType="num" updates="constant" name="texture resolution"/>
-        <Param val="pix" valType="str" updates="None" name="units"/>
+        <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
       </ImageComponent>
       <ImageComponent name="total_earn" plugin="None">
@@ -292,9 +292,9 @@
         <Param val="total_earn" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(900,-350)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0.375,-0.20)" valType="list" updates="constant" name="pos"/>
         <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(540,200)" valType="list" updates="constant" name="size"/>
+        <Param val="(0.235,0.1)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="$time_fix" valType="code" updates="None" name="startVal"/>
@@ -302,7 +302,7 @@
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
         <Param val="128" valType="num" updates="constant" name="texture resolution"/>
-        <Param val="pix" valType="str" updates="None" name="units"/>
+        <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
       </ImageComponent>
       <TextComponent name="text_last_balloon" plugin="None">
@@ -315,11 +315,11 @@
         <Param val="None" valType="str" updates="constant" name="flip"/>
         <Param val="Times New Roman" valType="str" updates="constant" name="font"/>
         <Param val="LTR" valType="str" updates="None" name="languageStyle"/>
-        <Param val="50" valType="num" updates="constant" name="letterHeight"/>
+        <Param val="0.02" valType="num" updates="constant" name="letterHeight"/>
         <Param val="text_last_balloon" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(960,-600)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0.4,-0.35)" valType="list" updates="constant" name="pos"/>
         <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
@@ -328,7 +328,7 @@
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
         <Param val="$t_last_balloon" valType="str" updates="set every repeat" name="text"/>
-        <Param val="pix" valType="str" updates="None" name="units"/>
+        <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="" valType="num" updates="constant" name="wrapWidth"/>
       </TextComponent>
@@ -342,11 +342,11 @@
         <Param val="None" valType="str" updates="constant" name="flip"/>
         <Param val="Times New Roman" valType="str" updates="constant" name="font"/>
         <Param val="LTR" valType="str" updates="None" name="languageStyle"/>
-        <Param val="50" valType="num" updates="constant" name="letterHeight"/>
+        <Param val="0.02" valType="num" updates="constant" name="letterHeight"/>
         <Param val="text_total_earn" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(960,-350)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0.4,-0.20)" valType="list" updates="constant" name="pos"/>
         <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
@@ -355,7 +355,7 @@
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
         <Param val="$t_total_earn" valType="str" updates="set every repeat" name="text"/>
-        <Param val="pix" valType="str" updates="None" name="units"/>
+        <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="" valType="num" updates="constant" name="wrapWidth"/>
       </TextComponent>
@@ -410,7 +410,7 @@
         <Param val="explode" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0,-400)" valType="list" updates="set every frame" name="pos"/>
+        <Param val="(0,-0.25)" valType="list" updates="set every frame" name="pos"/>
         <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="size_balloon" valType="list" updates="set every frame" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
@@ -420,7 +420,7 @@
         <Param val="$time_explode" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
         <Param val="128" valType="num" updates="constant" name="texture resolution"/>
-        <Param val="pix" valType="str" updates="None" name="units"/>
+        <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
       </ImageComponent>
     </Routine>
@@ -540,14 +540,14 @@
         <Param val="(0,0)" valType="list" updates="constant" name="pos"/>
         <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="cross" valType="str" updates="None" name="shape"/>
-        <Param val="(30,30)" valType="list" updates="constant" name="size"/>
+        <Param val="(0.05,0.05)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
         <Param val="0" valType="code" updates="None" name="startVal"/>
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="$time_fix_rest" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="pix" valType="str" updates="None" name="units"/>
+        <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="" valType="list" updates="constant" name="vertices"/>
       </PolygonComponent>
@@ -572,7 +572,7 @@
       <CodeComponent name="code_changeme" plugin="None">
         <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
         <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
-        <Param val="##&amp;#10;##&amp;#10;##&amp;#10;## 可以对以下参数做修改以做全局调整&amp;#10;## 每个trial开始时注视点呈现时间（单位：秒）&amp;#10;time_fix = 1&amp;#10;## 每次爆炸后爆炸效果呈现时间（单位：秒）&amp;#10;time_explode = 1&amp;#10;## 每个block后注视点呈现时间（单位：秒）&amp;#10;time_fix_rest = 1&amp;#10;## 每次按键时气球往四周的涨幅（单位：厘米）&amp;#10;cm_per_pump = 0.3&amp;#10;##&amp;#10;##&amp;#10;##&amp;#10;len_per_pump = round(cm_per_pump*74.4)&amp;#10;len_max = int(600/len_per_pump)&amp;#10;try:&amp;#10;    money&amp;#10;    block+=1&amp;#10;except NameError:&amp;#10;    money = 0&amp;#10;    block = 1&amp;#10;&amp;#10;t_start=f'block {block}'&amp;#10;t_last_balloon = f&quot;￥  {0.0:05.2f}&quot;&amp;#10;t_total_earn = f&quot;￥  {money:05.2f}&quot;&amp;#10;" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="##&amp;#10;##&amp;#10;##&amp;#10;## 可以对以下参数做修改以做全局调整&amp;#10;## 每个trial开始时注视点呈现时间（单位：秒）&amp;#10;time_fix = 1&amp;#10;## 每次爆炸后爆炸效果呈现时间（单位：秒）&amp;#10;time_explode = 1&amp;#10;## 每个block后注视点呈现时间（单位：秒）&amp;#10;time_fix_rest = 1&amp;#10;## 每次按键时气球往四周的涨幅（单位：屏幕高度百分比）&amp;#10;height_per_pump = 0.015&amp;#10;## 初始气球周围距中心的距离（单位：屏幕高度百分比）&amp;#10;half_len_balloon = 0.02&amp;#10;##&amp;#10;##&amp;#10;##&amp;#10;len_max = int(0.375/height_per_pump)&amp;#10;try:&amp;#10;    money&amp;#10;    block+=1&amp;#10;except NameError:&amp;#10;    money = 0&amp;#10;    block = 1&amp;#10;&amp;#10;t_start=f'block {block}'&amp;#10;t_last_balloon = f&quot;￥  {0.0:05.2f}&quot;&amp;#10;t_total_earn = f&quot;￥  {money:05.2f}&quot;&amp;#10;" valType="extendedCode" updates="constant" name="Begin Experiment"/>
         <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
         <Param val="" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
         <Param val="" valType="extendedCode" updates="constant" name="Begin Routine"/>
@@ -596,7 +596,7 @@
         <Param val="None" valType="str" updates="constant" name="flip"/>
         <Param val="Times New Roman" valType="str" updates="constant" name="font"/>
         <Param val="LTR" valType="str" updates="None" name="languageStyle"/>
-        <Param val="70" valType="num" updates="constant" name="letterHeight"/>
+        <Param val="0.1" valType="num" updates="constant" name="letterHeight"/>
         <Param val="text_start" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
@@ -609,9 +609,9 @@
         <Param val="1.5" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
         <Param val="$t_start" valType="str" updates="set every repeat" name="text"/>
-        <Param val="pix" valType="str" updates="None" name="units"/>
+        <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
-        <Param val="0" valType="num" updates="constant" name="wrapWidth"/>
+        <Param val="" valType="num" updates="constant" name="wrapWidth"/>
       </TextComponent>
     </Routine>
   </Routines>
