@@ -1,0 +1,378 @@
+1.9056 	WARNING 	Font Manager failed to load file C:\Users\ljkmu\AppData\Local\Microsoft\Windows\Fonts\楷体_GB2312.TTF
+1.9338 	WARNING 	Font Manager failed to load file C:\Users\ljkmu\AppData\Local\Microsoft\Windows\Fonts\方正仿宋_GB2312.ttf
+1.9413 	WARNING 	Font Manager failed to load file C:\Users\ljkmu\AppData\Local\Microsoft\Windows\Fonts\方正黑体简体.TTF
+1.9442 	WARNING 	Font Manager failed to load file C:\Users\ljkmu\AppData\Local\Microsoft\Windows\Fonts\仿宋_GB2312.TTF
+3.4729 	INFO 	Loaded monitor calibration from ['2025_08_05 11:23']
+3.4820 	WARNING 	User requested fullscreen with size [1024  768], but screen is actually [2560, 1600]. Using actual size
+5.3305 	INFO 	Using renderer 'Intel(R) RaptorLake-S Mobile Graphics Controller' for graphics
+5.3305 	INFO 	OpenGL version supported by driver is 4..
+5.3595 	EXP 	Created window1 = Window(allowGUI=False, allowStencil=False, autoLog=True, backendConf=UNKNOWN, backgroundFit=<method-wrapper '__getattribute__' of attributeSetter object at 0x000001FC503B9FC0>, backgroundImage=<method-wrapper '__getattribute__' of attributeSetter object at 0x000001FC503B9F60>, bitsMode=UNKNOWN, blendMode='avg', bpc=(8, 8, 8), color=array([-1., -1., -1.]), colorSpace='rgb', depthBits=8, fullscr=True, gamma=None, gammaErrorPolicy='raise', infoMsg=UNKNOWN, lms=UNKNOWN, monitor=<psychopy.monitors.calibTools.Monitor object at 0x000001FC5046A020>, multiSample=False, name='window1', numSamples=2, pos=[np.float64(0.0), np.float64(0.0)], screen=0, size=array([2560, 1600]), stencilBits=0, stereo=False, title='PsychoPy', units='pix', useFBO=True, useRetina=False, viewOri=0.0, viewPos=None, viewScale=None, waitBlanking=True, winType='pyglet')
+5.3595 	EXP 	window1: backgroundImage = ''
+5.3596 	EXP 	window1: backgroundFit = 'none'
+5.6409 	EXP 	window1: Attempting to measure frame rate of screen (0) ...
+5.6410 	EXP 	window1: recordFrameIntervals = False
+5.8376 	EXP 	window1: recordFrameIntervals = True
+6.0264 	WARNING 	t of last frame was 21.89ms (=1/45)
+7.5045 	EXP 	window1: recordFrameIntervals = False
+7.5045 	EXP 	Screen (0) actual frame rate measured at 59.99Hz
+7.6766 	INFO 	keyboard.Keyboard is using ptb backend.
+7.6766 	EXP 	BART: status = STARTED
+7.6922 	EXP 	Created text_start = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoDraw=False, autoLog=True, bold=False, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-1.0, draggable=False, flipHoriz=False, flipVert=False, font='Times New Roman', fontFiles=[], height=70.0, italic=False, languageStyle='LTR', name='text_start', opacity=1, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text='', units='pix', win=Window(...), wrapWidth=500)
+7.6939 	EXP 	Created fix = ShapeStim(__class__=<class 'psychopy.visual.shape.ShapeStim'>, anchor=('center', 'center'), autoDraw=False, autoLog=True, closeShape=True, color=method-wrapper(...), colorSpace='rgb', contrast=None, depth=-1.0, draggable=False, fillColor=array([1, 1, 1]), fillColorSpace='rgb', fillRGB=array([1, 1, 1]), interpolate=True, lineColor=array([1., 1., 1.]), lineColorSpace='rgb', lineRGB=array([1, 1, 1]), lineWidth=1.0, name='fix', opacity=1, ori=0.0, pos=array([0., 0.]), size=array([30., 30.]), units='pix', vertices=ndarray(...), win=Window(...), windingRule=None)
+7.7084 	EXP 	Created pump = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'bottom'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-3.0, draggable=False, flipHoriz=np.False_, flipVert=np.False_, image='pump.png', interpolate=True, mask=None, maskParams=None, name='pump', opacity=1, ori=0.0, pos=array([   0., -700.]), size=array([441., 300.]), texRes=128.0, units='pix', win=Window(...))
+7.7127 	EXP 	Created collect = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'bottom'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-4.0, draggable=False, flipHoriz=np.False_, flipVert=np.False_, image='collect.png', interpolate=True, mask=None, maskParams=None, name='collect', opacity=1, ori=0.0, pos=array([-900., -700.]), size=array([441., 280.]), texRes=128.0, units='pix', win=Window(...))
+7.7204 	EXP 	Created balloon = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'bottom'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-5.0, draggable=False, flipHoriz=np.False_, flipVert=np.False_, image='balloon.png', interpolate=True, mask=None, maskParams=None, name='balloon', opacity=1, ori=0.0, pos=array([   0., -400.]), size=array([1., 1.]), texRes=128.0, units='pix', win=Window(...))
+7.7230 	EXP 	Created last_balloon = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'center'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-6.0, draggable=False, flipHoriz=np.False_, flipVert=np.False_, image='last_balloon.png', interpolate=True, mask=None, maskParams=None, name='last_balloon', opacity=1, ori=0.0, pos=array([ 900., -600.]), size=array([540., 200.]), texRes=128.0, units='pix', win=Window(...))
+7.7248 	EXP 	Created total_earn = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'center'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-7.0, draggable=False, flipHoriz=np.False_, flipVert=np.False_, image='total_earn.png', interpolate=True, mask=None, maskParams=None, name='total_earn', opacity=1, ori=0.0, pos=array([ 900., -350.]), size=array([540., 200.]), texRes=128.0, units='pix', win=Window(...))
+7.7259 	EXP 	Created text_last_balloon = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoDraw=False, autoLog=True, bold=False, color=array([-1., -1., -1.]), colorSpace='rgb', contrast=1.0, depth=-8.0, draggable=False, flipHoriz=False, flipVert=False, font='Times New Roman', fontFiles=[], height=50.0, italic=False, languageStyle='LTR', name='text_last_balloon', opacity=1, ori=0.0, pos=array([ 960., -600.]), rgb=UNKNOWN, text='', units='pix', win=Window(...), wrapWidth=500)
+7.7262 	EXP 	Created text_total_earn = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoDraw=False, autoLog=True, bold=False, color=array([-1., -1., -1.]), colorSpace='rgb', contrast=1.0, depth=-9.0, draggable=False, flipHoriz=False, flipVert=False, font='Times New Roman', fontFiles=[], height=50.0, italic=False, languageStyle='LTR', name='text_total_earn', opacity=1, ori=0.0, pos=array([ 960., -350.]), rgb=UNKNOWN, text='', units='pix', win=Window(...), wrapWidth=500)
+7.7278 	EXP 	Created explode = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'bottom'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-1.0, draggable=False, flipHoriz=np.False_, flipVert=np.False_, image='explode.png', interpolate=True, mask=None, maskParams=None, name='explode', opacity=1, ori=0.0, pos=array([0., 0.]), size=array([1., 1.]), texRes=128.0, units='pix', win=Window(...))
+7.7286 	EXP 	Created fix_rest = ShapeStim(__class__=<class 'psychopy.visual.shape.ShapeStim'>, anchor=('center', 'center'), autoDraw=False, autoLog=True, closeShape=True, color=method-wrapper(...), colorSpace='rgb', contrast=None, depth=-1.0, draggable=False, fillColor=array([1, 1, 1]), fillColorSpace='rgb', fillRGB=array([1, 1, 1]), interpolate=True, lineColor=array([1., 1., 1.]), lineColorSpace='rgb', lineRGB=array([1, 1, 1]), lineWidth=1.0, name='fix_rest', opacity=1, ori=0.0, pos=array([0., 0.]), size=array([0.6, 0.6]), units='pix', vertices=ndarray(...), win=Window(...), windingRule=None)
+0.0094 	EXP 	New trial (rep=0, index=0): <Trial 0 (0 in rep 0) data={'thisN': 0, 'thisTrialN': 0, 'thisRepN': 0}>
+0.0318 	EXP 	text_start: height = np.float64(70.0)
+0.0318 	EXP 	text_start: height = np.float64(70.0)
+0.0318 	EXP 	text_start: height = np.float64(70.0)
+0.0318 	EXP 	text_start: text = 'block 1'
+0.0318 	EXP 	text_start: autoDraw = True
+0.2618 	EXP 	Device response: <KeyPress from None: t=0.24581260001286864, value=lshift, duration=None>
+0.2634 	DATA 	Keypress: lshift
+0.4756 	EXP 	Device response: <KeyPress from None: t=0.24581260001286864, value=lshift, duration=0.21645939990412444>
+1.5188 	EXP 	Imported condition.xlsx as conditions, 3 conditions, 2 params
+1.5191 	EXP 	New trial (rep=0, index=0): <Trial 0 (0 in rep 0) data={'color_balloon': '"yellow"', 'explode_range': 32, 'thisN': 0, 'thisTrialN': 0, 'thisRepN': 0}>
+1.5276 	EXP 	window1: backgroundImage = ''
+1.5276 	EXP 	window1: backgroundFit = 'none'
+1.5303 	EXP 	text_start: autoDraw = False
+1.5303 	EXP 	text_last_balloon: height = np.float64(50.0)
+1.5303 	EXP 	text_last_balloon: height = np.float64(50.0)
+1.5303 	EXP 	text_last_balloon: height = np.float64(50.0)
+1.5303 	EXP 	text_last_balloon: text = '￥  00.00'
+1.5303 	EXP 	text_total_earn: height = np.float64(50.0)
+1.5303 	EXP 	text_total_earn: height = np.float64(50.0)
+1.5303 	EXP 	text_total_earn: height = np.float64(50.0)
+1.5303 	EXP 	text_total_earn: text = '￥  00.00'
+1.5303 	EXP 	fix: autoDraw = True
+2.5085 	INFO 	Keyboard events cleared
+2.5085 	EXP 	pump: autoDraw = True
+2.5085 	EXP 	collect: autoDraw = True
+2.5085 	EXP 	balloon: autoDraw = True
+2.5085 	EXP 	last_balloon: autoDraw = True
+2.5085 	EXP 	total_earn: autoDraw = True
+2.5085 	EXP 	text_last_balloon: autoDraw = True
+2.5085 	EXP 	text_total_earn: autoDraw = True
+2.5419 	EXP 	fix: autoDraw = False
+4.6747 	EXP 	Device response: <KeyPress from None: t=4.6688093999400735, value=lshift, duration=None>
+4.6768 	DATA 	Keypress: lshift
+4.8253 	EXP 	Device response: <KeyPress from None: t=4.6688093999400735, value=lshift, duration=0.14376300002913922>
+5.1080 	EXP 	Device response: <KeyPress from None: t=5.09800879994873, value=f, duration=None>
+5.1250 	EXP 	window1: backgroundImage = ''
+5.1251 	EXP 	window1: backgroundFit = 'none'
+5.1251 	EXP 	window1: units = 'pix'
+5.1252 	EXP 	New trial (rep=0, index=1): <Trial 1 (1 in rep 0) data={'color_balloon': '"blue"', 'explode_range': 128, 'thisN': 1, 'thisTrialN': 1, 'thisRepN': 0}>
+5.1253 	EXP 	window1: backgroundImage = ''
+5.1253 	EXP 	window1: backgroundFit = 'none'
+5.1788 	EXP 	fix: autoDraw = False
+5.1788 	EXP 	pump: autoDraw = False
+5.1788 	EXP 	collect: autoDraw = False
+5.1788 	EXP 	balloon: autoDraw = False
+5.1788 	EXP 	last_balloon: autoDraw = False
+5.1788 	EXP 	total_earn: autoDraw = False
+5.1788 	EXP 	text_last_balloon: autoDraw = False
+5.1788 	EXP 	text_total_earn: autoDraw = False
+5.1788 	EXP 	explode: autoDraw = False
+5.1788 	EXP 	text_last_balloon: text = '￥  00.00'
+5.1788 	EXP 	text_total_earn: text = '￥  00.00'
+5.1788 	EXP 	fix: autoDraw = True
+5.2900 	EXP 	Device response: <KeyPress from None: t=5.09800879994873, value=f, duration=0.12852829997427762>
+6.1259 	INFO 	Keyboard events cleared
+6.1259 	EXP 	pump: autoDraw = True
+6.1259 	EXP 	collect: autoDraw = True
+6.1259 	EXP 	balloon: autoDraw = True
+6.1259 	EXP 	last_balloon: autoDraw = True
+6.1259 	EXP 	total_earn: autoDraw = True
+6.1259 	EXP 	text_last_balloon: autoDraw = True
+6.1259 	EXP 	text_total_earn: autoDraw = True
+6.1923 	EXP 	fix: autoDraw = False
+6.2598 	EXP 	Device response: <KeyPress from None: t=6.249723099987023, value=lshift, duration=None>
+6.2619 	DATA 	Keypress: lshift
+6.4900 	EXP 	Device response: <KeyPress from None: t=6.249723099987023, value=lshift, duration=0.15946570003870875>
+6.8242 	EXP 	Device response: <KeyPress from None: t=6.814616299932823, value=j, duration=None>
+6.8291 	DATA 	Keypress: j
+6.9420 	EXP 	Device response: <KeyPress from None: t=6.814616299932823, value=j, duration=0.12407460005488247>
+7.0575 	EXP 	Device response: <KeyPress from None: t=7.044952100026421, value=j, duration=None>
+7.0596 	DATA 	Keypress: j
+7.1242 	EXP 	Device response: <KeyPress from None: t=7.044952100026421, value=j, duration=0.06874219991732389>
+7.2254 	EXP 	Device response: <KeyPress from None: t=7.2135346999857575, value=j, duration=None>
+7.2311 	DATA 	Keypress: j
+7.3074 	EXP 	Device response: <KeyPress from None: t=7.2135346999857575, value=j, duration=0.08236280002165586>
+7.4081 	EXP 	Device response: <KeyPress from None: t=7.398552299942821, value=j, duration=None>
+7.4121 	DATA 	Keypress: j
+7.4745 	EXP 	Device response: <KeyPress from None: t=7.398552299942821, value=j, duration=0.06216850003693253>
+7.5574 	EXP 	Device response: <KeyPress from None: t=7.5437458999222144, value=j, duration=None>
+7.5596 	DATA 	Keypress: j
+7.6241 	EXP 	Device response: <KeyPress from None: t=7.5437458999222144, value=j, duration=0.07907770003657788>
+7.7242 	EXP 	Device response: <KeyPress from None: t=7.7106040000217035, value=j, duration=None>
+7.7260 	DATA 	Keypress: j
+7.8074 	EXP 	Device response: <KeyPress from None: t=7.7106040000217035, value=j, duration=0.0813865999225527>
+7.8905 	EXP 	Device response: <KeyPress from None: t=7.881377900019288, value=j, duration=None>
+7.8935 	DATA 	Keypress: j
+7.9740 	EXP 	Device response: <KeyPress from None: t=7.881377900019288, value=j, duration=0.08220689999870956>
+8.0572 	EXP 	Device response: <KeyPress from None: t=8.049699199968018, value=j, duration=None>
+8.0589 	DATA 	Keypress: j
+8.1574 	EXP 	Device response: <KeyPress from None: t=8.049699199968018, value=j, duration=0.09391589998267591>
+8.2405 	EXP 	Device response: <KeyPress from None: t=8.227185799973086, value=j, duration=None>
+8.2425 	DATA 	Keypress: j
+8.3406 	EXP 	Device response: <KeyPress from None: t=8.227185799973086, value=j, duration=0.1038204999640584>
+8.4075 	EXP 	Device response: <KeyPress from None: t=8.397302399971522, value=j, duration=None>
+8.4094 	DATA 	Keypress: j
+8.5071 	EXP 	Device response: <KeyPress from None: t=8.397302399971522, value=j, duration=0.09378400002606213>
+8.5739 	EXP 	Device response: <KeyPress from None: t=8.568374800030142, value=j, duration=None>
+8.5779 	DATA 	Keypress: j
+8.6741 	EXP 	Device response: <KeyPress from None: t=8.568374800030142, value=j, duration=0.0889768999768421>
+8.7405 	EXP 	Device response: <KeyPress from None: t=8.733370799920522, value=j, duration=None>
+8.7420 	DATA 	Keypress: j
+8.8405 	EXP 	Device response: <KeyPress from None: t=8.733370799920522, value=j, duration=0.10357670008670539>
+8.9071 	EXP 	Device response: <KeyPress from None: t=8.903910199995153, value=j, duration=None>
+8.9099 	DATA 	Keypress: j
+9.0239 	EXP 	Device response: <KeyPress from None: t=8.903910199995153, value=j, duration=0.10616640001535416>
+9.0737 	EXP 	Device response: <KeyPress from None: t=9.07297280000057, value=j, duration=None>
+9.0755 	DATA 	Keypress: j
+9.1905 	EXP 	Device response: <KeyPress from None: t=9.07297280000057, value=j, duration=0.11153619992546737>
+9.2575 	EXP 	Device response: <KeyPress from None: t=9.244034899980761, value=j, duration=None>
+9.2598 	DATA 	Keypress: j
+9.3571 	EXP 	Device response: <KeyPress from None: t=9.244034899980761, value=j, duration=0.10180449998006225>
+9.4238 	EXP 	Device response: <KeyPress from None: t=9.409667699947022, value=j, duration=None>
+9.4271 	DATA 	Keypress: j
+9.5070 	EXP 	Device response: <KeyPress from None: t=9.409667699947022, value=j, duration=0.0950225000269711>
+9.5904 	EXP 	Device response: <KeyPress from None: t=9.580925700021908, value=j, duration=None>
+9.5927 	DATA 	Keypress: j
+9.6738 	EXP 	Device response: <KeyPress from None: t=9.580925700021908, value=j, duration=0.092123799957335>
+9.7571 	EXP 	Device response: <KeyPress from None: t=9.752074399963021, value=j, duration=None>
+9.7613 	DATA 	Keypress: j
+9.8570 	EXP 	Device response: <KeyPress from None: t=9.752074399963021, value=j, duration=0.1008103999774903>
+9.9238 	EXP 	Device response: <KeyPress from None: t=9.909871299983934, value=j, duration=None>
+9.9268 	DATA 	Keypress: j
+10.0069 	EXP 	Device response: <KeyPress from None: t=9.909871299983934, value=j, duration=0.09657439996954054>
+10.0904 	EXP 	Device response: <KeyPress from None: t=10.081496499944478, value=j, duration=None>
+10.0930 	DATA 	Keypress: j
+10.1738 	EXP 	Device response: <KeyPress from None: t=10.081496499944478, value=j, duration=0.08243020006921142>
+10.2570 	EXP 	Device response: <KeyPress from None: t=10.246957499999553, value=j, duration=None>
+10.2602 	DATA 	Keypress: j
+10.3572 	EXP 	Device response: <KeyPress from None: t=10.246957499999553, value=j, duration=0.09790399996563792>
+10.4237 	EXP 	Device response: <KeyPress from None: t=10.415886199916713, value=j, duration=None>
+10.4267 	DATA 	Keypress: j
+10.5237 	EXP 	Device response: <KeyPress from None: t=10.415886199916713, value=j, duration=0.10106900008395314>
+10.5947 	DATA 	Keypress: j
+10.6071 	EXP 	Device response: <KeyPress from None: t=10.591908099944703, value=j, duration=None>
+10.6905 	EXP 	Device response: <KeyPress from None: t=10.591908099944703, value=j, duration=0.09001040004659444>
+10.7570 	EXP 	Device response: <KeyPress from None: t=10.753897099988535, value=j, duration=None>
+10.7644 	DATA 	Keypress: j
+10.8570 	EXP 	Device response: <KeyPress from None: t=10.753897099988535, value=j, duration=0.09359810000751168>
+10.9404 	EXP 	Device response: <KeyPress from None: t=10.925805200007744, value=j, duration=None>
+10.9422 	DATA 	Keypress: j
+11.0239 	EXP 	Device response: <KeyPress from None: t=10.925805200007744, value=j, duration=0.09538919990882277>
+11.1071 	EXP 	Device response: <KeyPress from None: t=11.095761599950492, value=j, duration=None>
+11.1092 	DATA 	Keypress: j
+11.1906 	EXP 	Device response: <KeyPress from None: t=11.095761599950492, value=j, duration=0.0907169000711292>
+11.2738 	EXP 	Device response: <KeyPress from None: t=11.260124400025234, value=j, duration=None>
+11.2763 	DATA 	Keypress: j
+11.2908 	EXP 	window1: backgroundImage = ''
+11.2909 	EXP 	window1: backgroundFit = 'none'
+11.2909 	EXP 	window1: units = 'pix'
+11.3061 	EXP 	fix: autoDraw = False
+11.3061 	EXP 	pump: autoDraw = False
+11.3061 	EXP 	collect: autoDraw = False
+11.3061 	EXP 	balloon: autoDraw = False
+11.3061 	EXP 	last_balloon: autoDraw = False
+11.3061 	EXP 	total_earn: autoDraw = False
+11.3061 	EXP 	text_last_balloon: autoDraw = False
+11.3061 	EXP 	text_total_earn: autoDraw = False
+11.3061 	EXP 	explode: autoDraw = True
+11.3566 	EXP 	Device response: <KeyPress from None: t=11.260124400025234, value=j, duration=0.08938179991673678>
+11.4398 	EXP 	Device response: <KeyPress from None: t=11.431192699936219, value=j, duration=None>
+11.4424 	DATA 	Keypress: j
+11.5231 	EXP 	Device response: <KeyPress from None: t=11.431192699936219, value=j, duration=0.07790909998584539>
+12.2895 	EXP 	New trial (rep=1, index=2): <Trial 2 (2 in rep 1) data={'color_balloon': '"blue"', 'explode_range': 128, 'thisN': 2, 'thisTrialN': 2, 'thisRepN': 1}>
+12.2897 	EXP 	window1: backgroundImage = ''
+12.2897 	EXP 	window1: backgroundFit = 'none'
+12.3054 	EXP 	explode: autoDraw = False
+12.3054 	EXP 	explode: autoDraw = False
+12.3054 	EXP 	text_last_balloon: text = '￥  00.00'
+12.3054 	EXP 	text_total_earn: text = '￥  00.00'
+12.3054 	EXP 	fix: autoDraw = True
+12.5390 	EXP 	Device response: <KeyPress from None: t=12.534520999994129, value=j, duration=None>
+12.5407 	DATA 	Keypress: j
+12.6055 	EXP 	Device response: <KeyPress from None: t=12.534520999994129, value=j, duration=0.06206449994351715>
+12.7055 	EXP 	Device response: <KeyPress from None: t=12.69947879994288, value=j, duration=None>
+12.7064 	DATA 	Keypress: j
+12.8054 	EXP 	Device response: <KeyPress from None: t=12.69947879994288, value=j, duration=0.09953040000982583>
+12.9058 	EXP 	Device response: <KeyPress from None: t=12.89252759993542, value=j, duration=None>
+12.9075 	DATA 	Keypress: j
+13.0053 	EXP 	Device response: <KeyPress from None: t=12.89252759993542, value=j, duration=0.09897300007287413>
+13.0721 	EXP 	Device response: <KeyPress from None: t=13.068679200019687, value=j, duration=None>
+13.0733 	DATA 	Keypress: j
+13.1888 	EXP 	Device response: <KeyPress from None: t=13.068679200019687, value=j, duration=0.10474619991146028>
+13.2553 	EXP 	Device response: <KeyPress from None: t=13.24266190000344, value=j, duration=None>
+13.2565 	DATA 	Keypress: j
+13.2890 	INFO 	Keyboard events cleared
+13.2889 	EXP 	pump: autoDraw = True
+13.2889 	EXP 	collect: autoDraw = True
+13.2889 	EXP 	balloon: autoDraw = True
+13.2889 	EXP 	last_balloon: autoDraw = True
+13.2889 	EXP 	total_earn: autoDraw = True
+13.2889 	EXP 	text_last_balloon: autoDraw = True
+13.2889 	EXP 	text_total_earn: autoDraw = True
+13.3055 	EXP 	fix: autoDraw = False
+13.3557 	EXP 	Device response: <KeyPress from None: t=13.24266190000344, value=j, duration=0.10572779993526638>
+13.4234 	EXP 	Device response: <KeyPress from None: t=13.411038400023244, value=j, duration=None>
+13.4254 	DATA 	Keypress: j
+13.5225 	EXP 	Device response: <KeyPress from None: t=13.411038400023244, value=j, duration=0.10849489993415773>
+13.5890 	EXP 	Device response: <KeyPress from None: t=13.583053699927405, value=j, duration=None>
+13.5907 	DATA 	Keypress: j
+13.6724 	EXP 	Device response: <KeyPress from None: t=13.583053699927405, value=j, duration=0.08377420005854219>
+13.7392 	EXP 	Device response: <KeyPress from None: t=13.738887700019404, value=j, duration=None>
+13.7407 	DATA 	Keypress: j
+13.8390 	EXP 	Device response: <KeyPress from None: t=13.738887700019404, value=j, duration=0.09121749992482364>
+13.9057 	EXP 	Device response: <KeyPress from None: t=13.898662799969316, value=j, duration=None>
+13.9075 	DATA 	Keypress: j
+14.0055 	EXP 	Device response: <KeyPress from None: t=13.898662799969316, value=j, duration=0.10550369997508824>
+14.0723 	EXP 	Device response: <KeyPress from None: t=14.06143699993845, value=j, duration=None>
+14.0754 	DATA 	Keypress: j
+14.1722 	EXP 	Device response: <KeyPress from None: t=14.06143699993845, value=j, duration=0.10613970004487783>
+14.2269 	DATA 	Keypress: j
+14.2388 	EXP 	Device response: <KeyPress from None: t=14.223258199985139, value=j, duration=None>
+14.3221 	EXP 	Device response: <KeyPress from None: t=14.223258199985139, value=j, duration=0.09517320001032203>
+14.3890 	EXP 	Device response: <KeyPress from None: t=14.386518699931912, value=j, duration=None>
+14.3908 	DATA 	Keypress: j
+14.4722 	EXP 	Device response: <KeyPress from None: t=14.386518699931912, value=j, duration=0.07436219998635352>
+14.5388 	EXP 	Device response: <KeyPress from None: t=14.527979300008155, value=j, duration=None>
+14.5407 	DATA 	Keypress: j
+14.6388 	EXP 	Device response: <KeyPress from None: t=14.527979300008155, value=j, duration=0.09822389995679259>
+14.7054 	EXP 	Device response: <KeyPress from None: t=14.700079399975948, value=f, duration=None>
+14.7070 	DATA 	Keypress: f
+14.7224 	EXP 	window1: backgroundImage = ''
+14.7224 	EXP 	window1: backgroundFit = 'none'
+14.7224 	EXP 	window1: units = 'pix'
+14.7226 	EXP 	New trial (rep=1, index=3): <Trial 3 (3 in rep 1) data={'color_balloon': '"yellow"', 'explode_range': 32, 'thisN': 3, 'thisTrialN': 3, 'thisRepN': 1}>
+14.7271 	EXP 	window1: backgroundImage = ''
+14.7271 	EXP 	window1: backgroundFit = 'none'
+14.7381 	EXP 	fix: autoDraw = False
+14.7381 	EXP 	pump: autoDraw = False
+14.7381 	EXP 	collect: autoDraw = False
+14.7381 	EXP 	balloon: autoDraw = False
+14.7381 	EXP 	last_balloon: autoDraw = False
+14.7381 	EXP 	total_earn: autoDraw = False
+14.7381 	EXP 	text_last_balloon: autoDraw = False
+14.7381 	EXP 	text_total_earn: autoDraw = False
+14.7381 	EXP 	explode: autoDraw = False
+14.7381 	EXP 	text_last_balloon: height = np.float64(50.0)
+14.7381 	EXP 	text_last_balloon: height = np.float64(50.0)
+14.7381 	EXP 	text_last_balloon: height = np.float64(50.0)
+14.7381 	EXP 	text_last_balloon: text = '￥  00.40'
+14.7381 	EXP 	text_total_earn: height = np.float64(50.0)
+14.7381 	EXP 	text_total_earn: height = np.float64(50.0)
+14.7381 	EXP 	text_total_earn: height = np.float64(50.0)
+14.7381 	EXP 	text_total_earn: text = '￥  00.40'
+14.7381 	EXP 	fix: autoDraw = True
+14.8382 	EXP 	Device response: <KeyPress from None: t=14.700079399975948, value=f, duration=0.12770650000311434>
+15.7383 	INFO 	Keyboard events cleared
+15.7382 	EXP 	fix: autoDraw = False
+15.7382 	EXP 	pump: autoDraw = True
+15.7382 	EXP 	collect: autoDraw = True
+15.7382 	EXP 	balloon: autoDraw = True
+15.7382 	EXP 	last_balloon: autoDraw = True
+15.7382 	EXP 	total_earn: autoDraw = True
+15.7382 	EXP 	text_last_balloon: autoDraw = True
+15.7382 	EXP 	text_total_earn: autoDraw = True
+15.9883 	EXP 	Device response: <KeyPress from None: t=15.985023999935947, value=j, duration=None>
+15.9896 	DATA 	Keypress: j
+16.0716 	EXP 	Device response: <KeyPress from None: t=15.985023999935947, value=j, duration=0.08202840003650635>
+16.1716 	EXP 	Device response: <KeyPress from None: t=16.161558900028467, value=j, duration=None>
+16.1745 	DATA 	Keypress: j
+16.2383 	EXP 	Device response: <KeyPress from None: t=16.161558900028467, value=j, duration=0.07167309999931604>
+16.3383 	EXP 	Device response: <KeyPress from None: t=16.328950399998575, value=j, duration=None>
+16.3419 	DATA 	Keypress: j
+16.4219 	EXP 	Device response: <KeyPress from None: t=16.328950399998575, value=j, duration=0.08229539997410029>
+16.4884 	EXP 	Device response: <KeyPress from None: t=16.485515199950896, value=j, duration=None>
+16.4901 	DATA 	Keypress: j
+16.5715 	EXP 	Device response: <KeyPress from None: t=16.485515199950896, value=j, duration=0.07833250006660819>
+16.6548 	EXP 	Device response: <KeyPress from None: t=16.64629489998333, value=j, duration=None>
+16.6563 	DATA 	Keypress: j
+16.7548 	EXP 	Device response: <KeyPress from None: t=16.64629489998333, value=j, duration=0.09914439998101443>
+16.8215 	EXP 	Device response: <KeyPress from None: t=16.80683959997259, value=j, duration=None>
+16.8237 	DATA 	Keypress: j
+16.9216 	EXP 	Device response: <KeyPress from None: t=16.80683959997259, value=j, duration=0.11011500004678965>
+16.9719 	EXP 	Device response: <KeyPress from None: t=16.97173559991643, value=j, duration=None>
+16.9738 	DATA 	Keypress: j
+17.0881 	EXP 	Device response: <KeyPress from None: t=16.97173559991643, value=j, duration=0.11082550010178238>
+17.1546 	EXP 	Device response: <KeyPress from None: t=17.140283499960788, value=j, duration=None>
+17.1571 	DATA 	Keypress: j
+17.2546 	EXP 	Device response: <KeyPress from None: t=17.140283499960788, value=j, duration=0.10921649995725602>
+17.3213 	EXP 	Device response: <KeyPress from None: t=17.312742699985392, value=j, duration=None>
+17.3234 	DATA 	Keypress: j
+17.4214 	EXP 	Device response: <KeyPress from None: t=17.312742699985392, value=j, duration=0.10317160002887249>
+17.4880 	EXP 	Device response: <KeyPress from None: t=17.48486700002104, value=j, duration=None>
+17.4898 	DATA 	Keypress: j
+17.5880 	EXP 	Device response: <KeyPress from None: t=17.48486700002104, value=j, duration=0.10114839999005198>
+17.6546 	EXP 	Device response: <KeyPress from None: t=17.65051529998891, value=j, duration=None>
+17.6578 	DATA 	Keypress: j
+17.7714 	EXP 	Device response: <KeyPress from None: t=17.65051529998891, value=j, duration=0.10693609993904829>
+17.8383 	EXP 	Device response: <KeyPress from None: t=17.825627899961546, value=j, duration=None>
+17.8418 	DATA 	Keypress: j
+17.9054 	EXP 	Device response: <KeyPress from None: t=17.825627899961546, value=j, duration=0.07503000006545335>
+17.9882 	EXP 	Device response: <KeyPress from None: t=17.97941319993697, value=j, duration=None>
+17.9903 	DATA 	Keypress: j
+18.0713 	EXP 	Device response: <KeyPress from None: t=17.97941319993697, value=j, duration=0.07827090006321669>
+18.1587 	DATA 	Keypress: j
+18.1714 	EXP 	Device response: <KeyPress from None: t=18.15803229995072, value=j, duration=None>
+18.1879 	EXP 	Device response: <KeyPress from None: t=18.15803229995072, value=j, duration=0.015419900068081915>
+18.2713 	EXP 	Device response: <KeyPress from None: t=18.261556699988432, value=f, duration=None>
+18.2731 	DATA 	Keypress: f
+18.2882 	EXP 	window1: backgroundImage = ''
+18.2883 	EXP 	window1: backgroundFit = 'none'
+18.2883 	EXP 	window1: units = 'pix'
+18.2884 	EXP 	New trial (rep=0, index=4): <Trial 4 (4 in rep 0) data={'color_balloon': '"orange"', 'explode_range': 8, 'thisN': 4, 'thisTrialN': 4, 'thisRepN': 0}>
+18.2938 	EXP 	window1: backgroundImage = ''
+18.2938 	EXP 	window1: backgroundFit = 'none'
+18.3038 	EXP 	fix: autoDraw = False
+18.3038 	EXP 	pump: autoDraw = False
+18.3038 	EXP 	collect: autoDraw = False
+18.3038 	EXP 	balloon: autoDraw = False
+18.3038 	EXP 	last_balloon: autoDraw = False
+18.3038 	EXP 	total_earn: autoDraw = False
+18.3038 	EXP 	text_last_balloon: autoDraw = False
+18.3038 	EXP 	text_total_earn: autoDraw = False
+18.3038 	EXP 	explode: autoDraw = False
+18.3038 	EXP 	text_last_balloon: height = np.float64(50.0)
+18.3038 	EXP 	text_last_balloon: height = np.float64(50.0)
+18.3038 	EXP 	text_last_balloon: height = np.float64(50.0)
+18.3038 	EXP 	text_last_balloon: text = '￥  00.70'
+18.3038 	EXP 	text_total_earn: height = np.float64(50.0)
+18.3038 	EXP 	text_total_earn: height = np.float64(50.0)
+18.3038 	EXP 	text_total_earn: height = np.float64(50.0)
+18.3038 	EXP 	text_total_earn: text = '￥  01.10'
+18.3038 	EXP 	fix: autoDraw = True
+18.3706 	EXP 	Device response: <KeyPress from None: t=18.261556699988432, value=f, duration=0.09459150000475347>
+19.3038 	INFO 	Keyboard events cleared
+19.3038 	EXP 	fix: autoDraw = False
+19.3038 	EXP 	pump: autoDraw = True
+19.3038 	EXP 	collect: autoDraw = True
+19.3038 	EXP 	balloon: autoDraw = True
+19.3038 	EXP 	last_balloon: autoDraw = True
+19.3038 	EXP 	total_earn: autoDraw = True
+19.3038 	EXP 	text_last_balloon: autoDraw = True
+19.3038 	EXP 	text_total_earn: autoDraw = True
+19.8373 	EXP 	Device response: <KeyPress from None: t=19.828483199933544, value=escape, duration=None>
+19.8392 	DATA 	Keypress: escape
+19.9541 	EXP 	Device response: <KeyPress from None: t=19.828483199933544, value=escape, duration=0.11304349999409169>
+19.9543 	EXP 	BART: status = STOPPED
+19.9699 	EXP 	pump: autoDraw = False
+19.9699 	EXP 	collect: autoDraw = False
+19.9699 	EXP 	balloon: autoDraw = False
+19.9699 	EXP 	last_balloon: autoDraw = False
+19.9699 	EXP 	total_earn: autoDraw = False
+19.9699 	EXP 	text_last_balloon: autoDraw = False
+19.9699 	EXP 	text_total_earn: autoDraw = False
+19.9701 	EXP 	BART: status = STOPPED
+19.9750 	INFO 	saved data to 'E:\\PsychoPy_test\\BART\\data\\001_BART_2026-04-27_11h16.36.286.csv'
+19.9755 	INFO 	saved data to E:\PsychoPy_test\BART\data\001_BART_2026-04-27_11h16.36.286.psydat
+20.7246 	WARNING 	Stopping key buffers but this could be dangerous ifother keyboards rely on the same.

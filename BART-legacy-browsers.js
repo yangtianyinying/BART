@@ -6,8 +6,21 @@
 // store info about the experiment session:
 let expName = 'BART';  // from the Builder filename that created this script
 let expInfo = {
-    'participant': `${util.pad(Number.parseFloat(util.randint(0, 999999)).toFixed(0), 6)}`,
-    'session': '001',
+    'participant': '001',
+    'short name': '',
+    'age': 
+        // add-on: list(s: string): string[]
+        function list(s) {
+            // if s is a string, we return a list of its characters
+            if (typeof s === 'string')
+                return s.split('');
+            else
+                // otherwise we return s:
+                return s;
+        }
+
+        (["prefer not to say"] + list(util.range(1, 41))),
+    'gender': ["prefer not to say", "male", "female", "others"],
 };
 let PILOTING = util.getUrlParameters().has('__pilotToken');
 
@@ -21,7 +34,7 @@ const psychoJS = new PsychoJS({
 psychoJS.openWindow({
   fullscr: true,
   color: new util.Color((-1.0000, -1.0000, -1.0000)),
-  units: 'deg',
+  units: 'pix',
   waitBlanking: true,
   backgroundImage: '',
   backgroundFit: 'none',
@@ -128,9 +141,9 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'text_start',
     text: '',
-    font: 'Arial',
+    font: 'Times New Roman',
     units: undefined, 
-    pos: [0, 0], draggable: false, height: 2.0,  wrapWidth: undefined, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 70.0,  wrapWidth: undefined, ori: 0.0,
     languageStyle: 'LTR',
     color: new util.Color('white'),  opacity: undefined,
     depth: -1.0 
@@ -140,7 +153,7 @@ async function experimentInit() {
   trialClock = new util.Clock();
   fix = new visual.ShapeStim ({
     win: psychoJS.window, name: 'fix', 
-    vertices: 'cross', size:[0.6, 0.6],
+    vertices: 'cross', size:[30, 30],
     ori: 0.0, 
     pos: [0, 0], 
     draggable: false, 
@@ -160,11 +173,11 @@ async function experimentInit() {
     win : psychoJS.window,
     name : 'pump', units : undefined, 
     image : 'pump.png', mask : undefined,
-    anchor : 'center',
+    anchor : 'bottom-center',
     ori : 0.0, 
-    pos : [0, (- 5)], 
+    pos : [0, (- 700)], 
     draggable: false,
-    size : [4.58, 3.246],
+    size : [441, 300],
     color : new util.Color([1,1,1]), opacity : undefined,
     flipHoriz : false, flipVert : false,
     texRes : 128.0, interpolate : true, depth : -3.0 
@@ -173,11 +186,11 @@ async function experimentInit() {
     win : psychoJS.window,
     name : 'collect', units : undefined, 
     image : 'collect.png', mask : undefined,
-    anchor : 'center',
+    anchor : 'bottom-center',
     ori : 0.0, 
-    pos : [(- 9), (- 5)], 
+    pos : [(- 900), (- 700)], 
     draggable: false,
-    size : [4.58, 3.246],
+    size : [441, 280],
     color : new util.Color([1,1,1]), opacity : undefined,
     flipHoriz : false, flipVert : false,
     texRes : 128.0, interpolate : true, depth : -4.0 
@@ -188,7 +201,7 @@ async function experimentInit() {
     image : 'balloon.png', mask : undefined,
     anchor : 'bottom-center',
     ori : 0.0, 
-    pos : [0, (- 3.4)], 
+    pos : [0, (- 400)], 
     draggable: false,
     size : 1.0,
     color : new util.Color('white'), opacity : undefined,
@@ -201,9 +214,9 @@ async function experimentInit() {
     image : 'last_balloon.png', mask : undefined,
     anchor : 'center',
     ori : 0.0, 
-    pos : [9, (- 5)], 
+    pos : [900, (- 600)], 
     draggable: false,
-    size : [4.58, 2],
+    size : [540, 200],
     color : new util.Color([1,1,1]), opacity : undefined,
     flipHoriz : false, flipVert : false,
     texRes : 128.0, interpolate : true, depth : -6.0 
@@ -214,9 +227,9 @@ async function experimentInit() {
     image : 'total_earn.png', mask : undefined,
     anchor : 'center',
     ori : 0.0, 
-    pos : [9, (- 1)], 
+    pos : [900, (- 350)], 
     draggable: false,
-    size : [4.58, 2],
+    size : [540, 200],
     color : new util.Color([1,1,1]), opacity : undefined,
     flipHoriz : false, flipVert : false,
     texRes : 128.0, interpolate : true, depth : -7.0 
@@ -227,7 +240,7 @@ async function experimentInit() {
     text: '',
     font: 'Times New Roman',
     units: undefined, 
-    pos: [9.7, (- 5)], draggable: false, height: 0.6,  wrapWidth: undefined, ori: 0.0,
+    pos: [960, (- 600)], draggable: false, height: 50.0,  wrapWidth: undefined, ori: 0.0,
     languageStyle: 'LTR',
     color: new util.Color((-1.0000, -1.0000, -1.0000)),  opacity: undefined,
     depth: -8.0 
@@ -239,7 +252,7 @@ async function experimentInit() {
     text: '',
     font: 'Times New Roman',
     units: undefined, 
-    pos: [9.7, (- 1)], draggable: false, height: 0.6,  wrapWidth: undefined, ori: 0.0,
+    pos: [960, (- 350)], draggable: false, height: 50.0,  wrapWidth: undefined, ori: 0.0,
     languageStyle: 'LTR',
     color: new util.Color((-1.0000, -1.0000, -1.0000)),  opacity: undefined,
     depth: -9.0 
@@ -584,7 +597,7 @@ function trialRoutineBegin(snapshot) {
                     return s;
             }
     
-            half_len_balloon = 1;
+            half_len_balloon = 20;
     size_balloon = [(2 * half_len_balloon), (2 * half_len_balloon)];
     n_pump = 0;
     resp_old = [];
@@ -650,7 +663,7 @@ function trialRoutineEachFrame() {
                 explode_or_not = 1;
                 continueRoutine = false;
             } else {
-                half_len_balloon += 0.5;
+                half_len_balloon += len_per_pump;
                 size_balloon = [(2 * half_len_balloon), (2 * half_len_balloon)];
                 explode_or_not = 0;
             }

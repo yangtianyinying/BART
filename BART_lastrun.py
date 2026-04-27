@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 This experiment was created using PsychoPy3 Experiment Builder (v2026.1.1),
-    on 四月 25, 2026, at 23:28
+    on 四月 27, 2026, at 11:16
 If you publish work using this script the most relevant publication is:
 
     Peirce J, Gray JR, Simpson S, MacAskill M, Höchenberger R, Sogo H, Kastman E, Lindeløv JK. (2019) 
@@ -53,8 +53,10 @@ expVersion = ''
 runAtExit = []
 # information about this experiment
 expInfo = {
-    'participant': f"{randint(0, 999999):06.0f}",
-    'session': '001',
+    'participant': '001',
+    'short name': '',
+    'age': ["prefer not to say"]+list(range(1,41)),
+    'gender': ["prefer not to say",'male','female','others'],
     'date|hid': data.getDateStr(),
     'expName|hid': expName,
     'expVersion|hid': expVersion,
@@ -214,7 +216,7 @@ def setupWindow(expInfo=None, win=None):
             monitor='testMonitor', color=(-1.0000, -1.0000, -1.0000), colorSpace='rgb',
             backgroundImage='', backgroundFit='none',
             blendMode='avg', useFBO=True,
-            units='deg',
+            units='pix',
             checkTiming=False  # we're going to do this ourselves in a moment
         )
     else:
@@ -223,7 +225,7 @@ def setupWindow(expInfo=None, win=None):
         win.colorSpace = 'rgb'
         win.backgroundImage = ''
         win.backgroundFit = 'none'
-        win.units = 'deg'
+        win.units = 'pix'
     if expInfo is not None:
         # get/measure frame rate if not already in expInfo
         if win._monitorFrameRate is None:
@@ -396,13 +398,13 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     time_explode = 1
     ## 每个block后注视点呈现时间（单位：秒）
     time_fix_rest = 1
-    ## 每次按键时气球往四周的涨幅（单位：度）
-    len_per_pump = 0.3
-    ## 最大按压次数
-    len_max = 30
+    ## 每次按键时气球往四周的涨幅（单位：厘米）
+    cm_per_pump = 0.3
     ##
     ##
     ##
+    len_per_pump = round(cm_per_pump*74.4)
+    len_max = int(600/len_per_pump)
     try:
         money
         block+=1
@@ -416,8 +418,8 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     
     text_start = visual.TextStim(win=win, name='text_start',
         text='',
-        font='Arial',
-        pos=(0, 0), draggable=False, height=2.0, wrapWidth=None, ori=0.0, 
+        font='Times New Roman',
+        pos=(0, 0), draggable=False, height=70.0, wrapWidth=None, ori=0.0, 
         color='white', colorSpace='rgb', opacity=None, 
         languageStyle='LTR',
         depth=-1.0);
@@ -425,7 +427,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     # --- Initialize components for Routine "trial" ---
     fix = visual.ShapeStim(
         win=win, name='fix', vertices='cross',
-        size=(0.6,0.6),
+        size=(30,30),
         ori=0.0, pos=(0,0), draggable=False, anchor='center',
         lineWidth=1.0,
         colorSpace='rgb', lineColor='white', fillColor='white',
@@ -434,16 +436,16 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     pump = visual.ImageStim(
         win=win,
         name='pump', 
-        image='pump.png', mask=None, anchor='center',
-        ori=0.0, pos=(0,-5), draggable=False, size=(4.58,3.246),
+        image='pump.png', mask=None, anchor='bottom-center',
+        ori=0.0, pos=(0,-700), draggable=False, size=(441,300),
         color=[1,1,1], colorSpace='rgb', opacity=None,
         flipHoriz=False, flipVert=False,
         texRes=128.0, interpolate=True, depth=-3.0)
     collect = visual.ImageStim(
         win=win,
         name='collect', 
-        image='collect.png', mask=None, anchor='center',
-        ori=0.0, pos=(-9,-5), draggable=False, size=(4.58,3.246),
+        image='collect.png', mask=None, anchor='bottom-center',
+        ori=0.0, pos=(-900,-700), draggable=False, size=(441,280),
         color=[1,1,1], colorSpace='rgb', opacity=None,
         flipHoriz=False, flipVert=False,
         texRes=128.0, interpolate=True, depth=-4.0)
@@ -451,7 +453,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         win=win,
         name='balloon', 
         image='balloon.png', mask=None, anchor='bottom-center',
-        ori=0.0, pos=(0,-3.4), draggable=False, size=1.0,
+        ori=0.0, pos=(0,-400), draggable=False, size=1.0,
         color='white', colorSpace='rgb', opacity=None,
         flipHoriz=False, flipVert=False,
         texRes=128.0, interpolate=True, depth=-5.0)
@@ -459,7 +461,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         win=win,
         name='last_balloon', 
         image='last_balloon.png', mask=None, anchor='center',
-        ori=0.0, pos=(9,-5), draggable=False, size=(4.58,2),
+        ori=0.0, pos=(900,-600), draggable=False, size=(540,200),
         color=[1,1,1], colorSpace='rgb', opacity=None,
         flipHoriz=False, flipVert=False,
         texRes=128.0, interpolate=True, depth=-6.0)
@@ -467,21 +469,21 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         win=win,
         name='total_earn', 
         image='total_earn.png', mask=None, anchor='center',
-        ori=0.0, pos=(9,-1), draggable=False, size=(4.58,2),
+        ori=0.0, pos=(900,-350), draggable=False, size=(540,200),
         color=[1,1,1], colorSpace='rgb', opacity=None,
         flipHoriz=False, flipVert=False,
         texRes=128.0, interpolate=True, depth=-7.0)
     text_last_balloon = visual.TextStim(win=win, name='text_last_balloon',
         text='',
         font='Times New Roman',
-        pos=(9.7,-5), draggable=False, height=0.6, wrapWidth=None, ori=0.0, 
+        pos=(960,-600), draggable=False, height=50.0, wrapWidth=None, ori=0.0, 
         color=(-1.0000, -1.0000, -1.0000), colorSpace='rgb', opacity=None, 
         languageStyle='LTR',
         depth=-8.0);
     text_total_earn = visual.TextStim(win=win, name='text_total_earn',
         text='',
         font='Times New Roman',
-        pos=(9.7,-1), draggable=False, height=0.6, wrapWidth=None, ori=0.0, 
+        pos=(960,-350), draggable=False, height=50.0, wrapWidth=None, ori=0.0, 
         color=(-1.0000, -1.0000, -1.0000), colorSpace='rgb', opacity=None, 
         languageStyle='LTR',
         depth=-9.0);
@@ -746,7 +748,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             continueRoutine = True
             # update component parameters for each repeat
             # Run 'Begin Routine' code from code_trial
-            half_len_balloon = 1
+            half_len_balloon = 20
             size_balloon = (2*half_len_balloon,2*half_len_balloon)
             n_pump = 0
             resp_old=[]
@@ -807,7 +809,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                             explode_or_not = 1
                             continueRoutine = False
                         else:
-                            half_len_balloon += 0.5
+                            half_len_balloon += len_per_pump
                             size_balloon = (2*half_len_balloon,2*half_len_balloon)
                             explode_or_not = 0
                     else:

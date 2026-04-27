@@ -1,0 +1,76 @@
+2.9299 	WARNING 	Font Manager failed to load file C:\Users\ljkmu\AppData\Local\Microsoft\Windows\Fonts\方正仿宋_GB2312.ttf
+2.9585 	WARNING 	Font Manager failed to load file C:\Users\ljkmu\AppData\Local\Microsoft\Windows\Fonts\仿宋_GB2312.TTF
+2.9687 	WARNING 	Font Manager failed to load file C:\Users\ljkmu\AppData\Local\Microsoft\Windows\Fonts\楷体_GB2312.TTF
+2.9718 	WARNING 	Font Manager failed to load file C:\Users\ljkmu\AppData\Local\Microsoft\Windows\Fonts\方正黑体简体.TTF
+4.1076 	INFO 	Loaded monitor calibration from ['2025_08_05 11:23']
+4.1165 	WARNING 	User requested fullscreen with size [1024  768], but screen is actually [2560, 1600]. Using actual size
+6.0670 	INFO 	Using renderer 'Intel(R) RaptorLake-S Mobile Graphics Controller' for graphics
+6.0670 	INFO 	OpenGL version supported by driver is 4..
+6.1090 	EXP 	Created window1 = Window(allowGUI=False, allowStencil=False, autoLog=True, backendConf=UNKNOWN, backgroundFit=<method-wrapper '__getattribute__' of attributeSetter object at 0x0000012664A75B70>, backgroundImage=<method-wrapper '__getattribute__' of attributeSetter object at 0x0000012664A75B10>, bitsMode=UNKNOWN, blendMode='avg', bpc=(8, 8, 8), color=array([-1., -1., -1.]), colorSpace='rgb', depthBits=8, fullscr=True, gamma=None, gammaErrorPolicy='raise', infoMsg=UNKNOWN, lms=UNKNOWN, monitor=<psychopy.monitors.calibTools.Monitor object at 0x0000012664B23640>, multiSample=False, name='window1', numSamples=2, pos=[np.float64(0.0), np.float64(0.0)], screen=0, size=array([2560, 1600]), stencilBits=0, stereo=False, title='PsychoPy', units='pix', useFBO=True, useRetina=False, viewOri=0.0, viewPos=None, viewScale=None, waitBlanking=True, winType='pyglet')
+6.1091 	EXP 	window1: backgroundImage = ''
+6.1091 	EXP 	window1: backgroundFit = 'none'
+6.3657 	EXP 	window1: Attempting to measure frame rate of screen (0) ...
+6.3657 	EXP 	window1: recordFrameIntervals = False
+6.5381 	EXP 	window1: recordFrameIntervals = True
+7.0438 	WARNING 	t of last frame was 22.41ms (=1/44)
+7.1117 	WARNING 	t of last frame was 24.03ms (=1/41)
+7.8009 	DATA 	Keypress: lshift
+8.2041 	EXP 	window1: recordFrameIntervals = False
+8.2041 	EXP 	Screen (0) actual frame rate measured at 59.92Hz
+8.4097 	INFO 	keyboard.Keyboard is using ptb backend.
+8.4097 	EXP 	BART: status = STARTED
+8.4262 	EXP 	Created text_start = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoDraw=False, autoLog=True, bold=False, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-1.0, draggable=False, flipHoriz=False, flipVert=False, font='Arial', fontFiles=[], height=2.0, italic=False, languageStyle='LTR', name='text_start', opacity=1, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text='', units='pix', win=Window(...), wrapWidth=500)
+8.4280 	EXP 	Created fix = ShapeStim(__class__=<class 'psychopy.visual.shape.ShapeStim'>, anchor=('center', 'center'), autoDraw=False, autoLog=True, closeShape=True, color=method-wrapper(...), colorSpace='rgb', contrast=None, depth=-1.0, draggable=False, fillColor=array([1, 1, 1]), fillColorSpace='rgb', fillRGB=array([1, 1, 1]), interpolate=True, lineColor=array([1., 1., 1.]), lineColorSpace='rgb', lineRGB=array([1, 1, 1]), lineWidth=1.0, name='fix', opacity=1, ori=0.0, pos=array([0., 0.]), size=array([0.6, 0.6]), units='pix', vertices=ndarray(...), win=Window(...), windingRule=None)
+8.4497 	EXP 	Created pump = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'center'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-3.0, draggable=False, flipHoriz=np.False_, flipVert=np.False_, image='pump.png', interpolate=True, mask=None, maskParams=None, name='pump', opacity=1, ori=0.0, pos=array([ 0., -5.]), size=array([4.58 , 3.246]), texRes=128.0, units='pix', win=Window(...))
+8.4603 	EXP 	Created collect = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'center'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-4.0, draggable=False, flipHoriz=np.False_, flipVert=np.False_, image='collect.png', interpolate=True, mask=None, maskParams=None, name='collect', opacity=1, ori=0.0, pos=array([-9., -5.]), size=array([4.58 , 3.246]), texRes=128.0, units='pix', win=Window(...))
+8.4813 	EXP 	Created balloon = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'bottom'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-5.0, draggable=False, flipHoriz=np.False_, flipVert=np.False_, image='balloon.png', interpolate=True, mask=None, maskParams=None, name='balloon', opacity=1, ori=0.0, pos=array([ 0. , -3.4]), size=array([1., 1.]), texRes=128.0, units='pix', win=Window(...))
+8.4887 	EXP 	Created last_balloon = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'center'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-6.0, draggable=False, flipHoriz=np.False_, flipVert=np.False_, image='last_balloon.png', interpolate=True, mask=None, maskParams=None, name='last_balloon', opacity=1, ori=0.0, pos=array([ 9., -5.]), size=array([4.58, 2.  ]), texRes=128.0, units='pix', win=Window(...))
+8.4968 	EXP 	Created total_earn = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'center'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-7.0, draggable=False, flipHoriz=np.False_, flipVert=np.False_, image='total_earn.png', interpolate=True, mask=None, maskParams=None, name='total_earn', opacity=1, ori=0.0, pos=array([ 9., -1.]), size=array([4.58, 2.  ]), texRes=128.0, units='pix', win=Window(...))
+8.4988 	EXP 	Created text_last_balloon = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoDraw=False, autoLog=True, bold=False, color=array([-1., -1., -1.]), colorSpace='rgb', contrast=1.0, depth=-8.0, draggable=False, flipHoriz=False, flipVert=False, font='Times New Roman', fontFiles=[], height=0.6, italic=False, languageStyle='LTR', name='text_last_balloon', opacity=1, ori=0.0, pos=array([ 9.7, -5. ]), rgb=UNKNOWN, text='', units='pix', win=Window(...), wrapWidth=500)
+8.4991 	EXP 	Created text_total_earn = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoDraw=False, autoLog=True, bold=False, color=array([-1., -1., -1.]), colorSpace='rgb', contrast=1.0, depth=-9.0, draggable=False, flipHoriz=False, flipVert=False, font='Times New Roman', fontFiles=[], height=0.6, italic=False, languageStyle='LTR', name='text_total_earn', opacity=1, ori=0.0, pos=array([ 9.7, -1. ]), rgb=UNKNOWN, text='', units='pix', win=Window(...), wrapWidth=500)
+8.5055 	EXP 	Created explode = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'bottom'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-1.0, draggable=False, flipHoriz=np.False_, flipVert=np.False_, image='explode.png', interpolate=True, mask=None, maskParams=None, name='explode', opacity=1, ori=0.0, pos=array([0., 0.]), size=array([1., 1.]), texRes=128.0, units='pix', win=Window(...))
+8.5064 	EXP 	Created fix_rest = ShapeStim(__class__=<class 'psychopy.visual.shape.ShapeStim'>, anchor=('center', 'center'), autoDraw=False, autoLog=True, closeShape=True, color=method-wrapper(...), colorSpace='rgb', contrast=None, depth=-1.0, draggable=False, fillColor=array([1, 1, 1]), fillColorSpace='rgb', fillRGB=array([1, 1, 1]), interpolate=True, lineColor=array([1., 1., 1.]), lineColorSpace='rgb', lineRGB=array([1, 1, 1]), lineWidth=1.0, name='fix_rest', opacity=1, ori=0.0, pos=array([0., 0.]), size=array([0.6, 0.6]), units='pix', vertices=ndarray(...), win=Window(...), windingRule=None)
+0.0183 	EXP 	New trial (rep=0, index=0): <Trial 0 (0 in rep 0) data={'thisN': 0, 'thisTrialN': 0, 'thisRepN': 0}>
+0.0497 	EXP 	text_start: height = np.float64(2.0)
+0.0497 	EXP 	text_start: height = np.float64(2.0)
+0.0497 	EXP 	text_start: height = np.float64(2.0)
+0.0497 	EXP 	text_start: text = 'block 1'
+0.0497 	EXP 	text_start: autoDraw = True
+1.5257 	EXP 	Imported condition.xlsx as conditions, 3 conditions, 2 params
+1.5260 	EXP 	New trial (rep=0, index=0): <Trial 0 (0 in rep 0) data={'color_balloon': '"blue"', 'explode_range': 128, 'thisN': 0, 'thisTrialN': 0, 'thisRepN': 0}>
+1.5375 	EXP 	window1: backgroundImage = ''
+1.5375 	EXP 	window1: backgroundFit = 'none'
+1.5404 	EXP 	text_start: autoDraw = False
+1.5404 	EXP 	text_last_balloon: height = np.float64(0.6)
+1.5404 	EXP 	text_last_balloon: height = np.float64(0.6)
+1.5404 	EXP 	text_last_balloon: height = np.float64(0.6)
+1.5404 	EXP 	text_last_balloon: text = '￥  00.00'
+1.5404 	EXP 	text_total_earn: height = np.float64(0.6)
+1.5404 	EXP 	text_total_earn: height = np.float64(0.6)
+1.5404 	EXP 	text_total_earn: height = np.float64(0.6)
+1.5404 	EXP 	text_total_earn: text = '￥  00.00'
+1.5404 	EXP 	fix: autoDraw = True
+2.4995 	INFO 	Keyboard events cleared
+2.4994 	EXP 	pump: autoDraw = True
+2.4994 	EXP 	collect: autoDraw = True
+2.4994 	EXP 	balloon: autoDraw = True
+2.4994 	EXP 	last_balloon: autoDraw = True
+2.4994 	EXP 	total_earn: autoDraw = True
+2.4994 	EXP 	text_last_balloon: autoDraw = True
+2.4994 	EXP 	text_total_earn: autoDraw = True
+2.5497 	EXP 	fix: autoDraw = False
+6.6690 	EXP 	Device response: <KeyPress from None: t=6.616074900026433, value=escape, duration=None>
+6.6740 	DATA 	Keypress: escape
+6.7322 	EXP 	Device response: <KeyPress from None: t=6.616074900026433, value=escape, duration=0.10409609996713698>
+6.7324 	EXP 	BART: status = STOPPED
+6.7480 	EXP 	pump: autoDraw = False
+6.7480 	EXP 	collect: autoDraw = False
+6.7480 	EXP 	balloon: autoDraw = False
+6.7480 	EXP 	last_balloon: autoDraw = False
+6.7480 	EXP 	total_earn: autoDraw = False
+6.7480 	EXP 	text_last_balloon: autoDraw = False
+6.7480 	EXP 	text_total_earn: autoDraw = False
+6.7485 	EXP 	BART: status = STOPPED
+6.7509 	INFO 	saved data to 'E:\\PsychoPy_test\\BART\\data\\569620_BART_2026-04-27_10h05.24.026.csv'
+6.7518 	INFO 	saved data to E:\PsychoPy_test\BART\data\569620_BART_2026-04-27_10h05.24.026.psydat
+7.0864 	WARNING 	Stopping key buffers but this could be dangerous ifother keyboards rely on the same.
