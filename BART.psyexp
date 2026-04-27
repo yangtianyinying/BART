@@ -611,7 +611,7 @@
         <Param val="$t_start" valType="str" updates="set every repeat" name="text"/>
         <Param val="pix" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
-        <Param val="" valType="num" updates="constant" name="wrapWidth"/>
+        <Param val="0" valType="num" updates="constant" name="wrapWidth"/>
       </TextComponent>
     </Routine>
   </Routines>

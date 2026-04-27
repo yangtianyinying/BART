@@ -167,7 +167,7 @@ async function experimentInit() {
     text: '',
     font: 'Times New Roman',
     units: 'pix', 
-    pos: [0, 0], draggable: false, height: 70.0,  wrapWidth: undefined, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 70.0,  wrapWidth: 0.0, ori: 0.0,
     languageStyle: 'LTR',
     color: new util.Color('white'),  opacity: undefined,
     depth: -1.0 
