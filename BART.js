@@ -270,7 +270,7 @@ async function experimentInit() {
   resultClock = new util.Clock();
   explode = new visual.ImageStim({
     win : psychoJS.window,
-    name : 'explode', units : undefined, 
+    name : 'explode', units : 'pix', 
     image : 'explode.png', mask : undefined,
     anchor : 'bottom-center',
     ori : 0.0, 
@@ -284,8 +284,8 @@ async function experimentInit() {
   // Initialize components for Routine "rest"
   restClock = new util.Clock();
   fix_rest = new visual.ShapeStim ({
-    win: psychoJS.window, name: 'fix_rest', 
-    vertices: 'cross', size:[0.6, 0.6],
+    win: psychoJS.window, name: 'fix_rest', units : 'pix', 
+    vertices: 'cross', size:[30, 30],
     ori: 0.0, 
     pos: [0, 0], 
     draggable: false, 
@@ -970,7 +970,7 @@ function resultRoutineEachFrame() {
     // *explode* updates
     if (t >= 0 && explode.status === PsychoJS.Status.NOT_STARTED) {
       // update params
-      explode.setPos([0, (- 3.4)], false);
+      explode.setPos([0, (- 400)], false);
       explode.setSize(size_balloon, false);
       // keep track of start time/frame for later
       explode.tStart = t;  // (not accounting for frame time here)
@@ -983,7 +983,7 @@ function resultRoutineEachFrame() {
     // if explode is active this frame...
     if (explode.status === PsychoJS.Status.STARTED) {
       // update params
-      explode.setPos([0, (- 3.4)], false);
+      explode.setPos([0, (- 400)], false);
       explode.setSize(size_balloon, false);
     }
     
