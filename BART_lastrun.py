@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 This experiment was created using PsychoPy3 Experiment Builder (v2026.1.1),
-    on 四月 27, 2026, at 13:26
+    on 四月 27, 2026, at 14:51
 If you publish work using this script the most relevant publication is:
 
     Peirce J, Gray JR, Simpson S, MacAskill M, Höchenberger R, Sogo H, Kastman E, Lindeløv JK. (2019) 
@@ -32,6 +32,13 @@ import sys  # to get file system encoding
 
 from psychopy.hardware import keyboard
 
+# Run 'Before Experiment' code from code_safe
+balloon = ""
+last_balloon = ""
+explode = False
+total_earn = 0
+text_last_balloon = ""
+text_total_earn = ""
 # --- Setup global variables (available in all functions) ---
 # create a device manager to handle hardware (keyboards, mice, mirophones, speakers, etc.)
 deviceManager = hardware.DeviceManager()
@@ -47,7 +54,7 @@ runAtExit = []
 expInfo = {
     'participant': '001',
     'short name': '',
-    'age': ["prefer not to say"]+list(range(1,41)),
+    'age': '',
     'gender': ["prefer not to say",'male','female','others'],
     'date|hid': data.getDateStr(),
     'expName|hid': expName,
@@ -205,7 +212,7 @@ def setupWindow(expInfo=None, win=None):
         win = visual.Window(
             size=_winSize, fullscr=_fullScr, screen=0,
             winType='pyglet', allowGUI=False, allowStencil=False,
-            monitor='testMonitor', color=(-1.0000, -1.0000, -1.0000), colorSpace='rgb',
+            monitor='testMonitor', color='black', colorSpace='rgb',
             backgroundImage='', backgroundFit='none',
             blendMode='avg', useFBO=True,
             units='height',
@@ -213,7 +220,7 @@ def setupWindow(expInfo=None, win=None):
         )
     else:
         # if we have a window, just set the attributes which are safe to set
-        win.color = (-1.0000, -1.0000, -1.0000)
+        win.color = 'black'
         win.colorSpace = 'rgb'
         win.backgroundImage = ''
         win.backgroundFit = 'none'
@@ -378,6 +385,8 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     
     # Start Code - component code to be run after the window creation
     
+    # --- Initialize components for Routine "safe" ---
+    
     # --- Initialize components for Routine "changethis" ---
     # Run 'Begin Experiment' code from code_changeme
     ##
@@ -397,15 +406,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     ##
     ##
     ##
+    money = 0
+    block = 0
     len_max = int(0.375/len_per_pump)
-    try:
-        money
-        block+=1
-    except NameError:
-        money = 0
-        block = 1
-    
-    t_start=f'block {block}'
     t_last_balloon = f"￥  {0.0:05.2f}"
     t_total_earn = f"￥  {money:05.2f}"
     
@@ -423,7 +426,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         size=(0.05,0.05),
         ori=0.0, pos=(0,0), draggable=False, anchor='center',
         lineWidth=1.0,
-        colorSpace='rgb', lineColor='white', fillColor='white',
+        colorSpace='rgb', lineColor='white', fillColor=(1.0000, 1.0000, 1.0000),
         opacity=None, depth=-1.0, interpolate=True)
     key_resp_1 = keyboard.Keyboard(deviceName='defaultKeyboard')
     pump = visual.ImageStim(
@@ -431,7 +434,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         name='pump', 
         image='pump.png', mask=None, anchor='bottom-center',
         ori=0.0, pos=(0,-0.45), draggable=False, size=(0.3,0.2),
-        color=[1,1,1], colorSpace='rgb', opacity=None,
+        color='white', colorSpace='rgb', opacity=None,
         flipHoriz=False, flipVert=False,
         texRes=128.0, interpolate=True, depth=-3.0)
     collect = visual.ImageStim(
@@ -439,7 +442,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         name='collect', 
         image='collect.png', mask=None, anchor='bottom-left',
         ori=0.0, pos=(-0.5,-0.45), draggable=False, size=(0.3,0.18),
-        color=[1,1,1], colorSpace='rgb', opacity=None,
+        color='white', colorSpace='rgb', opacity=None,
         flipHoriz=False, flipVert=False,
         texRes=128.0, interpolate=True, depth=-4.0)
     balloon = visual.ImageStim(
@@ -454,8 +457,8 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         win=win,
         name='last_balloon', 
         image='last_balloon.png', mask=None, anchor='center',
-        ori=0.0, pos=(0.375,-0.35), draggable=False, size=(0.235,0.1),
-        color=[1,1,1], colorSpace='rgb', opacity=None,
+        ori=0.0, pos=(0.375,-0.4), draggable=False, size=(0.235,0.1),
+        color='white', colorSpace='rgb', opacity=None,
         flipHoriz=False, flipVert=False,
         texRes=128.0, interpolate=True, depth=-6.0)
     total_earn = visual.ImageStim(
@@ -463,21 +466,21 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         name='total_earn', 
         image='total_earn.png', mask=None, anchor='center',
         ori=0.0, pos=(0.375,-0.20), draggable=False, size=(0.235,0.1),
-        color=[1,1,1], colorSpace='rgb', opacity=None,
+        color='white', colorSpace='rgb', opacity=None,
         flipHoriz=False, flipVert=False,
         texRes=128.0, interpolate=True, depth=-7.0)
     text_last_balloon = visual.TextStim(win=win, name='text_last_balloon',
         text='',
         font='Times New Roman',
-        pos=(0.42,-0.35), draggable=False, height=0.03, wrapWidth=None, ori=0.0, 
-        color=(-1.0000, -1.0000, -1.0000), colorSpace='rgb', opacity=None, 
+        pos=(0.42,-0.4), draggable=False, height=0.03, wrapWidth=None, ori=0.0, 
+        color='black', colorSpace='rgb', opacity=None, 
         languageStyle='LTR',
         depth=-8.0);
     text_total_earn = visual.TextStim(win=win, name='text_total_earn',
         text='',
         font='Times New Roman',
         pos=(0.42,-0.20), draggable=False, height=0.03, wrapWidth=None, ori=0.0, 
-        color=(-1.0000, -1.0000, -1.0000), colorSpace='rgb', opacity=None, 
+        color='black', colorSpace='rgb', opacity=None, 
         languageStyle='LTR',
         depth=-9.0);
     
@@ -533,6 +536,101 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         format='%Y-%m-%d %Hh%M.%S.%f %z', fractionalSecondDigits=6
     )
     
+    # --- Prepare to start Routine "safe" ---
+    # create an object to store info about Routine safe
+    safe = data.Routine(
+        name='safe',
+        components=[],
+    )
+    safe.status = NOT_STARTED
+    continueRoutine = True
+    # update component parameters for each repeat
+    # store start times for safe
+    safe.tStartRefresh = win.getFutureFlipTime(clock=globalClock)
+    safe.tStart = globalClock.getTime(format='float')
+    safe.status = STARTED
+    thisExp.addData('safe.started', safe.tStart)
+    safe.maxDuration = 0.5
+    # keep track of which components have finished
+    safeComponents = safe.components
+    for thisComponent in safe.components:
+        thisComponent.tStart = None
+        thisComponent.tStop = None
+        thisComponent.tStartRefresh = None
+        thisComponent.tStopRefresh = None
+        if hasattr(thisComponent, 'status'):
+            thisComponent.status = NOT_STARTED
+    # reset timers
+    t = 0
+    _timeToFirstFrame = win.getFutureFlipTime(clock="now")
+    frameN = -1
+    
+    # --- Run Routine "safe" ---
+    thisExp.currentRoutine = safe
+    safe.forceEnded = routineForceEnded = not continueRoutine
+    while continueRoutine and routineTimer.getTime() < 0.5:
+        # get current time
+        t = routineTimer.getTime()
+        tThisFlip = win.getFutureFlipTime(clock=routineTimer)
+        tThisFlipGlobal = win.getFutureFlipTime(clock=None)
+        frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
+        # update/draw components on each frame
+        # is it time to end the Routine? (based on local clock)
+        if tThisFlip > safe.maxDuration-frameTolerance:
+            safe.maxDurationReached = True
+            continueRoutine = False
+        
+        # check for quit (typically the Esc key)
+        if defaultKeyboard.getKeys(keyList=["escape"]):
+            thisExp.status = FINISHED
+        if thisExp.status == FINISHED or endExpNow:
+            endExperiment(thisExp, win=win)
+            return
+        # pause experiment here if requested
+        if thisExp.status == PAUSED:
+            pauseExperiment(
+                thisExp=thisExp, 
+                win=win, 
+                timers=[routineTimer, globalClock], 
+                currentRoutine=safe,
+            )
+            # skip the frame we paused on
+            continue
+        
+        # has a Component requested the Routine to end?
+        if not continueRoutine:
+            safe.forceEnded = routineForceEnded = True
+        # has the Routine been forcibly ended?
+        if safe.forceEnded or routineForceEnded:
+            break
+        # has every Component finished?
+        continueRoutine = False
+        for thisComponent in safe.components:
+            if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
+                continueRoutine = True
+                break  # at least one component has not yet finished
+        
+        # refresh the screen
+        if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
+            win.flip()
+    
+    # --- Ending Routine "safe" ---
+    for thisComponent in safe.components:
+        if hasattr(thisComponent, "setAutoDraw"):
+            thisComponent.setAutoDraw(False)
+    # store stop times for safe
+    safe.tStop = globalClock.getTime(format='float')
+    safe.tStopRefresh = tThisFlipGlobal
+    thisExp.addData('safe.stopped', safe.tStop)
+    # using non-slip timing so subtract the expected duration of this Routine (unless ended on request)
+    if safe.maxDurationReached:
+        routineTimer.addTime(-safe.maxDuration)
+    elif safe.forceEnded:
+        routineTimer.reset()
+    else:
+        routineTimer.addTime(-0.500000)
+    thisExp.nextEntry()
+    
     # set up handler to look after randomisation of conditions etc
     blocks = data.TrialHandler2(
         name='blocks',
@@ -577,6 +675,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         changethis.status = NOT_STARTED
         continueRoutine = True
         # update component parameters for each repeat
+        # Run 'Begin Routine' code from code_changeme
+        block += 1
+        t_start=f'block {block}/3'
         text_start.setText(t_start)
         # store start times for changethis
         changethis.tStartRefresh = win.getFutureFlipTime(clock=globalClock)
@@ -699,7 +800,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         # set up handler to look after randomisation of conditions etc
         trials = data.TrialHandler2(
             name='trials',
-            nReps=10, 
+            nReps=1, 
             method='fullRandom', 
             extraInfo=expInfo, 
             originPath=-1, 
@@ -746,9 +847,12 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             n_pump = 0
             resp_old=[]
             resp_new=[]
-            explode_list=list(range(1,explode_range+1))
+            
+            explode_list = list(range(1, explode_range + 1))
             np.random.shuffle(explode_list)
-            listindex=explode_list.index(1)
+            listindex = explode_list.index(1)
+            
+            
             # create starting attributes for key_resp_1
             key_resp_1.keys = []
             key_resp_1.rt = []
@@ -864,8 +968,22 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                     waitOnFlip = True
                     win.callOnFlip(key_resp_1.clock.reset)  # t=0 on next screen flip
                     win.callOnFlip(key_resp_1.clearEvents, eventType='keyboard')  # clear events on next screen flip
+                
+                # if key_resp_1 is stopping this frame...
+                if key_resp_1.status == STARTED:
+                    # is it time to stop? (based on global clock, using actual start)
+                    if tThisFlipGlobal > key_resp_1.tStartRefresh + 0-frameTolerance:
+                        # keep track of stop time/frame for later
+                        key_resp_1.tStop = t  # not accounting for scr refresh
+                        key_resp_1.tStopRefresh = tThisFlipGlobal  # on global time
+                        key_resp_1.frameNStop = frameN  # exact frame index
+                        # add timestamp to datafile
+                        thisExp.timestampOnFlip(win, 'key_resp_1.stopped')
+                        # update status
+                        key_resp_1.status = FINISHED
+                        key_resp_1.status = FINISHED
                 if key_resp_1.status == STARTED and not waitOnFlip:
-                    theseKeys = key_resp_1.getKeys(keyList=['f','j'], ignoreKeys=["escape"], waitRelease=False)
+                    theseKeys = key_resp_1.getKeys(keyList=None, ignoreKeys=["escape"], waitRelease=False)
                     _key_resp_1_allKeys.extend(theseKeys)
                     if len(_key_resp_1_allKeys):
                         key_resp_1.keys = [key.name for key in _key_resp_1_allKeys]  # storing all keys
@@ -1220,7 +1338,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 trials.status = STARTED
             thisExp.nextEntry()
             
-        # completed 10 repeats of 'trials'
+        # completed 1 repeats of 'trials'
         trials.status = FINISHED
         
         if thisSession is not None:

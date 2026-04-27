@@ -7,7 +7,7 @@
     <Param val="u'data/%s_%s_%s' % (expInfo['participant'], expName, expInfo['date'])" valType="code" updates="None" name="Data filename"/>
     <Param val="True" valType="bool" updates="None" name="Enable Escape"/>
     <Param val="Thank you for your patience." valType="str" updates="None" name="End Message"/>
-    <Param val="{'participant': '001', 'short name': '', 'age': '[&quot;prefer not to say&quot;]+list(range(1,41))', 'gender': '[&quot;prefer not to say&quot;,\'male\',\'female\',\'others\']'}" valType="code" updates="None" name="Experiment info"/>
+    <Param val="{'participant': '001', 'short name': '', 'age': '', 'gender': '[&quot;prefer not to say&quot;,\'male\',\'female\',\'others\']'}" valType="code" updates="None" name="Experiment info"/>
     <Param val="True" valType="bool" updates="None" name="Force stereo"/>
     <Param val="True" valType="bool" updates="None" name="Full-screen window"/>
     <Param val="" valType="str" updates="None" name="HTML path"/>
@@ -31,7 +31,7 @@
     <Param val="avg" valType="str" updates="None" name="blendMode"/>
     <Param val="float" valType="str" updates="None" name="clockFormat"/>
     <Param val="{'thisRow.t': 'priority.CRITICAL', 'expName': 'priority.LOW'}" valType="dict" updates="None" name="colPriority"/>
-    <Param val="$(-1.0000, -1.0000, -1.0000)" valType="color" updates="None" name="color"/>
+    <Param val="black" valType="color" updates="None" name="color"/>
     <Param val="rgb" valType="str" updates="None" name="colorSpace"/>
     <Param val="warning" valType="code" updates="None" name="consoleLoggingLevel"/>
     <Param val="default" valType="str" updates="None" name="ecSampleRate"/>
@@ -100,11 +100,11 @@
         <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
         <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
         <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
-        <Param val="&amp;#10;        // add-on: list(s: string): string[]&amp;#10;        function list(s) {&amp;#10;            // if s is a string, we return a list of its characters&amp;#10;            if (typeof s === 'string')&amp;#10;                return s.split('');&amp;#10;            else&amp;#10;                // otherwise we return s:&amp;#10;                return s;&amp;#10;        }&amp;#10;&amp;#10;        half_len_balloon = half_len_balloon_begin;&amp;#10;size_balloon = [(2 * half_len_balloon), (2 * half_len_balloon)];&amp;#10;n_pump = 0;&amp;#10;resp_old = [];&amp;#10;resp_new = [];&amp;#10;explode_list = list(util.range(1, (explode_range + 1)));&amp;#10;np.random.shuffle(explode_list);&amp;#10;listindex = util.index(explode_list, 1);&amp;#10;" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
-        <Param val="half_len_balloon = half_len_balloon_begin&amp;#10;size_balloon = (2*half_len_balloon,2*half_len_balloon)&amp;#10;n_pump = 0&amp;#10;resp_old=[]&amp;#10;resp_new=[]&amp;#10;explode_list=list(range(1,explode_range+1))&amp;#10;np.random.shuffle(explode_list)&amp;#10;listindex=explode_list.index(1)" valType="extendedCode" updates="constant" name="Begin Routine"/>
-        <Param val="Auto-&gt;JS" valType="str" updates="None" name="Code Type"/>
+        <Param val="&amp;#10;        // add-on: list(s: string): string[]&amp;#10;        function list(s) {&amp;#10;            // if s is a string, we return a list of its characters&amp;#10;            if (typeof s === 'string')&amp;#10;                return s.split('');&amp;#10;            else&amp;#10;                // otherwise we return s:&amp;#10;                return s;&amp;#10;        }&amp;#10;&amp;#10;        half_len_balloon = half_len_balloon_begin;&amp;#10;size_balloon = [(2 * half_len_balloon), (2 * half_len_balloon)];&amp;#10;n_pump = 0;&amp;#10;resp_old = [];&amp;#10;resp_new = [];&amp;#10;explode_list = list(util.range(1, (explode_range + 1)));&amp;#10;util.shuffle(explode_list);&amp;#10;listindex = util.index(explode_list, 1);&amp;#10;" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="half_len_balloon = half_len_balloon_begin&amp;#10;size_balloon = (2*half_len_balloon,2*half_len_balloon)&amp;#10;n_pump = 0&amp;#10;resp_old=[]&amp;#10;resp_new=[]&amp;#10;&amp;#10;explode_list = list(range(1, explode_range + 1))&amp;#10;np.random.shuffle(explode_list)&amp;#10;listindex = explode_list.index(1)&amp;#10;&amp;#10;" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="Both" valType="str" updates="None" name="Code Type"/>
         <Param val="resp_new = key_resp_1.keys&amp;#10;if resp_new != resp_old:&amp;#10;    if resp_new[-1] =='j':&amp;#10;        n_pump += 1&amp;#10;        if n_pump == listindex+1 or n_pump == len_max:&amp;#10;            explode_or_not = 1&amp;#10;            continueRoutine = False&amp;#10;        else:&amp;#10;            half_len_balloon += len_per_pump&amp;#10;            size_balloon = (2*half_len_balloon,2*half_len_balloon)&amp;#10;            explode_or_not = 0&amp;#10;    else:&amp;#10;        explode_or_not = 0&amp;#10;        continueRoutine = False&amp;#10;resp_old=key_resp_1.keys&amp;#10;&amp;#10;&amp;#10;" valType="extendedCode" updates="constant" name="Each Frame"/>
-        <Param val="resp_new = key_resp_1.keys;&amp;#10;if ((resp_new !== resp_old)) {&amp;#10;    if ((resp_new.slice((- 1))[0] === &quot;j&quot;)) {&amp;#10;        n_pump += 1;&amp;#10;        if (((n_pump === (listindex + 1)) || (n_pump === len_max))) {&amp;#10;            explode_or_not = 1;&amp;#10;            continueRoutine = false;&amp;#10;        } else {&amp;#10;            half_len_balloon += len_per_pump;&amp;#10;            size_balloon = [(2 * half_len_balloon), (2 * half_len_balloon)];&amp;#10;            explode_or_not = 0;&amp;#10;        }&amp;#10;    } else {&amp;#10;        explode_or_not = 0;&amp;#10;        continueRoutine = false;&amp;#10;    }&amp;#10;}&amp;#10;resp_old = key_resp_1.keys;&amp;#10;" valType="extendedCode" updates="constant" name="Each JS Frame"/>
+        <Param val="resp_new = key_resp_1.keys || [];&amp;#10;if ((resp_new !== resp_old)) {&amp;#10;    if ((resp_new.slice((- 1))[0] === &quot;j&quot;)) {&amp;#10;        n_pump += 1;&amp;#10;        if (((n_pump === (listindex + 1)) || (n_pump === len_max))) {&amp;#10;            explode_or_not = 1;&amp;#10;            continueRoutine = false;&amp;#10;        } else {&amp;#10;            half_len_balloon += len_per_pump;&amp;#10;            size_balloon = [(2 * half_len_balloon), (2 * half_len_balloon)];&amp;#10;            explode_or_not = 0;&amp;#10;        }&amp;#10;    } else {&amp;#10;        explode_or_not = 0;&amp;#10;        continueRoutine = false;&amp;#10;    }&amp;#10;}&amp;#10;resp_old = key_resp_1.keys;&amp;#10;" valType="extendedCode" updates="constant" name="Each JS Frame"/>
         <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
         <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
         <Param val="psychoJS.experiment.addData(&quot;color_balloon&quot;, color_balloon);&amp;#10;psychoJS.experiment.addData(&quot;listindex&quot;, listindex);&amp;#10;psychoJS.experiment.addData(&quot;n_pump&quot;, n_pump);&amp;#10;psychoJS.experiment.addData(&quot;explode_or_not&quot;, explode_or_not);&amp;#10;psychoJS.experiment.addData(&quot;total_money&quot;, money);&amp;#10;if ((explode_or_not === 1)) {&amp;#10;    n_pump = 0;&amp;#10;} else {&amp;#10;    money += (n_pump * 0.05);&amp;#10;}&amp;#10;t_last_balloon = `￥  ${util.pad(Number.parseFloat((n_pump * 0.05)).toFixed(2), 5)}`;&amp;#10;t_total_earn = `￥  ${util.pad(Number.parseFloat(money).toFixed(2), 5)}`;&amp;#10;" valType="extendedCode" updates="constant" name="End JS Routine"/>
@@ -119,7 +119,7 @@
         <Param val="False" valType="bool" updates="None" name="disabled"/>
         <Param val="False" valType="code" updates="constant" name="draggable"/>
         <Param val="" valType="code" updates="None" name="durationEstim"/>
-        <Param val="white" valType="color" updates="constant" name="fillColor"/>
+        <Param val="$(1.0000, 1.0000, 1.0000)" valType="color" updates="constant" name="fillColor"/>
         <Param val="linear" valType="str" updates="constant" name="interpolate"/>
         <Param val="white" valType="color" updates="constant" name="lineColor"/>
         <Param val="1" valType="num" updates="constant" name="lineWidth"/>
@@ -162,7 +162,7 @@
       </KeyboardComponent>
       <ImageComponent name="pump" plugin="None">
         <Param val="bottom-center" valType="str" updates="constant" name="anchor"/>
-        <Param val="$[1,1,1]" valType="color" updates="constant" name="color"/>
+        <Param val="white" valType="color" updates="constant" name="color"/>
         <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
         <Param val="1" valType="num" updates="constant" name="contrast"/>
         <Param val="False" valType="bool" updates="None" name="disabled"/>
@@ -172,7 +172,7 @@
         <Param val="False" valType="bool" updates="constant" name="flipVert"/>
         <Param val="pump.png" valType="file" updates="constant" name="image"/>
         <Param val="linear" valType="str" updates="constant" name="interpolate"/>
-        <Param val="" valType="str" updates="constant" name="mask"/>
+        <Param val="none" valType="str" updates="constant" name="mask"/>
         <Param val="pump" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
@@ -191,7 +191,7 @@
       </ImageComponent>
       <ImageComponent name="collect" plugin="None">
         <Param val="bottom-left" valType="str" updates="constant" name="anchor"/>
-        <Param val="$[1,1,1]" valType="color" updates="constant" name="color"/>
+        <Param val="white" valType="color" updates="constant" name="color"/>
         <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
         <Param val="1" valType="num" updates="constant" name="contrast"/>
         <Param val="False" valType="bool" updates="None" name="disabled"/>
@@ -201,7 +201,7 @@
         <Param val="False" valType="bool" updates="constant" name="flipVert"/>
         <Param val="collect.png" valType="file" updates="constant" name="image"/>
         <Param val="linear" valType="str" updates="constant" name="interpolate"/>
-        <Param val="" valType="str" updates="constant" name="mask"/>
+        <Param val="none" valType="str" updates="constant" name="mask"/>
         <Param val="collect" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
@@ -230,7 +230,7 @@
         <Param val="False" valType="bool" updates="constant" name="flipVert"/>
         <Param val="balloon.png" valType="file" updates="constant" name="image"/>
         <Param val="linear" valType="str" updates="constant" name="interpolate"/>
-        <Param val="" valType="str" updates="constant" name="mask"/>
+        <Param val="none" valType="str" updates="constant" name="mask"/>
         <Param val="balloon" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
@@ -249,7 +249,7 @@
       </ImageComponent>
       <ImageComponent name="last_balloon" plugin="None">
         <Param val="center" valType="str" updates="constant" name="anchor"/>
-        <Param val="$[1,1,1]" valType="color" updates="constant" name="color"/>
+        <Param val="white" valType="color" updates="constant" name="color"/>
         <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
         <Param val="1" valType="num" updates="constant" name="contrast"/>
         <Param val="False" valType="bool" updates="None" name="disabled"/>
@@ -259,11 +259,11 @@
         <Param val="False" valType="bool" updates="constant" name="flipVert"/>
         <Param val="last_balloon.png" valType="file" updates="constant" name="image"/>
         <Param val="linear" valType="str" updates="constant" name="interpolate"/>
-        <Param val="" valType="str" updates="constant" name="mask"/>
+        <Param val="none" valType="str" updates="constant" name="mask"/>
         <Param val="last_balloon" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0.375,-0.35)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0.375,-0.4)" valType="list" updates="constant" name="pos"/>
         <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="(0.235,0.1)" valType="list" updates="constant" name="size"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
@@ -278,7 +278,7 @@
       </ImageComponent>
       <ImageComponent name="total_earn" plugin="None">
         <Param val="center" valType="str" updates="constant" name="anchor"/>
-        <Param val="$[1,1,1]" valType="color" updates="constant" name="color"/>
+        <Param val="white" valType="color" updates="constant" name="color"/>
         <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
         <Param val="1" valType="num" updates="constant" name="contrast"/>
         <Param val="False" valType="bool" updates="None" name="disabled"/>
@@ -288,7 +288,7 @@
         <Param val="False" valType="bool" updates="constant" name="flipVert"/>
         <Param val="total_earn.png" valType="file" updates="constant" name="image"/>
         <Param val="linear" valType="str" updates="constant" name="interpolate"/>
-        <Param val="" valType="str" updates="constant" name="mask"/>
+        <Param val="none" valType="str" updates="constant" name="mask"/>
         <Param val="total_earn" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
@@ -306,7 +306,7 @@
         <Param val="" valType="code" updates="None" name="validator"/>
       </ImageComponent>
       <TextComponent name="text_last_balloon" plugin="None">
-        <Param val="$(-1.0000, -1.0000, -1.0000)" valType="color" updates="constant" name="color"/>
+        <Param val="black" valType="color" updates="constant" name="color"/>
         <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
         <Param val="1" valType="num" updates="constant" name="contrast"/>
         <Param val="False" valType="bool" updates="None" name="disabled"/>
@@ -319,7 +319,7 @@
         <Param val="text_last_balloon" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="(0.42,-0.35)" valType="list" updates="constant" name="pos"/>
+        <Param val="(0.42,-0.4)" valType="list" updates="constant" name="pos"/>
         <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
@@ -333,7 +333,7 @@
         <Param val="" valType="num" updates="constant" name="wrapWidth"/>
       </TextComponent>
       <TextComponent name="text_total_earn" plugin="None">
-        <Param val="$(-1.0000, -1.0000, -1.0000)" valType="color" updates="constant" name="color"/>
+        <Param val="black" valType="color" updates="constant" name="color"/>
         <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
         <Param val="1" valType="num" updates="constant" name="contrast"/>
         <Param val="False" valType="bool" updates="None" name="disabled"/>
@@ -406,7 +406,7 @@
         <Param val="False" valType="bool" updates="constant" name="flipVert"/>
         <Param val="explode.png" valType="file" updates="constant" name="image"/>
         <Param val="linear" valType="str" updates="constant" name="interpolate"/>
-        <Param val="" valType="str" updates="constant" name="mask"/>
+        <Param val="none" valType="str" updates="constant" name="mask"/>
         <Param val="explode" valType="code" updates="None" name="name"/>
         <Param val="" valType="num" updates="constant" name="opacity"/>
         <Param val="0" valType="num" updates="constant" name="ori"/>
@@ -572,11 +572,11 @@
       <CodeComponent name="code_changeme" plugin="None">
         <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
         <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
-        <Param val="##&amp;#10;##&amp;#10;##&amp;#10;## 可以对以下参数做修改以做全局调整&amp;#10;## 每个trial开始时注视点呈现时间（单位：秒）&amp;#10;time_fix = 1&amp;#10;## 每次爆炸后爆炸效果呈现时间（单位：秒）&amp;#10;time_explode = 1&amp;#10;## 每个block后注视点呈现时间（单位：秒）&amp;#10;time_fix_rest = 1&amp;#10;## 每次按键时气球往四周的涨幅（单位：屏幕高度百分比）&amp;#10;len_per_pump = 0.015&amp;#10;## 初始气球周围距中心的距离（单位：屏幕高度百分比）&amp;#10;half_len_balloon_begin= 0.02&amp;#10;##&amp;#10;##&amp;#10;##&amp;#10;len_max = int(0.375/len_per_pump)&amp;#10;try:&amp;#10;    money&amp;#10;    block+=1&amp;#10;except NameError:&amp;#10;    money = 0&amp;#10;    block = 1&amp;#10;&amp;#10;t_start=f'block {block}'&amp;#10;t_last_balloon = f&quot;￥  {0.0:05.2f}&quot;&amp;#10;t_total_earn = f&quot;￥  {money:05.2f}&quot;&amp;#10;" valType="extendedCode" updates="constant" name="Begin Experiment"/>
-        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
-        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
-        <Param val="" valType="extendedCode" updates="constant" name="Begin Routine"/>
-        <Param val="Py" valType="str" updates="None" name="Code Type"/>
+        <Param val="##&amp;#10;##&amp;#10;##&amp;#10;## 可以对以下参数做修改以做全局调整&amp;#10;## 每个trial开始时注视点呈现时间（单位：秒）&amp;#10;time_fix = 1&amp;#10;## 每次爆炸后爆炸效果呈现时间（单位：秒）&amp;#10;time_explode = 1&amp;#10;## 每个block后注视点呈现时间（单位：秒）&amp;#10;time_fix_rest = 1&amp;#10;## 每次按键时气球往四周的涨幅（单位：屏幕高度百分比）&amp;#10;len_per_pump = 0.015&amp;#10;## 初始气球周围距中心的距离（单位：屏幕高度百分比）&amp;#10;half_len_balloon_begin= 0.02&amp;#10;##&amp;#10;##&amp;#10;##&amp;#10;money = 0&amp;#10;block = 0&amp;#10;len_max = int(0.375/len_per_pump)&amp;#10;t_last_balloon = f&quot;￥  {0.0:05.2f}&quot;&amp;#10;t_total_earn = f&quot;￥  {money:05.2f}&quot;&amp;#10;" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="time_fix = 1;&amp;#10;time_explode = 1;&amp;#10;time_fix_rest = 1;&amp;#10;len_per_pump = 0.015;&amp;#10;half_len_balloon_begin = 0.02;&amp;#10;money = 0;&amp;#10;block = 0;&amp;#10;len_max = Number.parseInt((0.375 / len_per_pump));&amp;#10;t_last_balloon = `￥  ${util.pad(Number.parseFloat(0.0).toFixed(2), 5)}`;&amp;#10;t_total_earn = `￥  ${util.pad(Number.parseFloat(money).toFixed(2), 5)}`;&amp;#10;" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="block += 1;&amp;#10;t_start = `block ${block}/3`;&amp;#10;" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="block += 1&amp;#10;t_start=f'block {block}/3'" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="Auto-&gt;JS" valType="str" updates="None" name="Code Type"/>
         <Param val="" valType="extendedCode" updates="constant" name="Each Frame"/>
         <Param val="" valType="extendedCode" updates="constant" name="Each JS Frame"/>
         <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
@@ -614,8 +614,44 @@
         <Param val="" valType="num" updates="constant" name="wrapWidth"/>
       </TextComponent>
     </Routine>
+    <Routine name="safe">
+      <RoutineSettingsComponent name="safe" plugin="None">
+        <Param val="none" valType="str" updates="None" name="backgroundFit"/>
+        <Param val="" valType="str" updates="None" name="backgroundImg"/>
+        <Param val="$[0,0,0]" valType="color" updates="None" name="color"/>
+        <Param val="rgb" valType="str" updates="None" name="colorSpace"/>
+        <Param val="" valType="str" updates="constant" name="desc"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="" valType="code" updates="None" name="durationEstim"/>
+        <Param val="False" valType="code" updates="None" name="forceNonSlip"/>
+        <Param val="safe" valType="code" updates="None" name="name"/>
+        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
+        <Param val="" valType="code" updates="constant" name="skipIf"/>
+        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
+        <Param val="0.5" valType="code" updates="constant" name="stopVal"/>
+        <Param val="False" valType="bool" updates="None" name="useWindowParams"/>
+      </RoutineSettingsComponent>
+      <CodeComponent name="code_safe" plugin="None">
+        <Param val="balloon = &quot;&quot;&amp;#10;last_balloon = &quot;&quot;&amp;#10;explode = False&amp;#10;total_earn = 0&amp;#10;text_last_balloon = &quot;&quot;&amp;#10;text_total_earn = &quot;&quot;" valType="extendedCode" updates="constant" name="Before Experiment"/>
+        <Param val="window.balloon = &quot;&quot;;&amp;#10;window.last_balloon = &quot;&quot;;&amp;#10;window.explode = false;&amp;#10;window.total_earn = 0;&amp;#10;window.text_last_balloon = &quot;&quot;;&amp;#10;window.text_total_earn = &quot;&quot;;" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="Both" valType="str" updates="None" name="Code Type"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each JS Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Routine"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Routine"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="code_safe" valType="code" updates="None" name="name"/>
+      </CodeComponent>
+    </Routine>
   </Routines>
   <Flow>
+    <Routine name="safe"/>
     <LoopInitiator loopType="TrialHandler" name="blocks">
       <Param name="Selected rows" updates="None" val="" valType="str"/>
       <Param name="conditions" updates="None" val="None" valType="str"/>
@@ -635,7 +671,7 @@
       <Param name="endPoints" updates="None" val="[0, 1]" valType="code"/>
       <Param name="isTrials" updates="None" val="True" valType="bool"/>
       <Param name="loopType" updates="None" val="fullRandom" valType="str"/>
-      <Param name="nReps" updates="None" val="10" valType="code"/>
+      <Param name="nReps" updates="None" val="1" valType="code"/>
       <Param name="name" updates="None" val="trials" valType="code"/>
       <Param name="random seed" updates="None" val="" valType="code"/>
     </LoopInitiator>

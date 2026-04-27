@@ -8,23 +8,19 @@ let expName = 'BART';  // from the Builder filename that created this script
 let expInfo = {
     'participant': '001',
     'short name': '',
-    'age': 
-        // add-on: list(s: string): string[]
-        function list(s) {
-            // if s is a string, we return a list of its characters
-            if (typeof s === 'string')
-                return s.split('');
-            else
-                // otherwise we return s:
-                return s;
-        }
-
-        (["prefer not to say"] + list(util.range(1, 41))),
+    'age': '',
     'gender': ["prefer not to say", "male", "female", "others"],
 };
 let PILOTING = util.getUrlParameters().has('__pilotToken');
 
 // Start code blocks for 'Before Experiment'
+// Run 'Before Experiment' code from code_safe
+window.balloon = "";
+window.last_balloon = "";
+window.explode = false;
+window.total_earn = 0;
+window.text_last_balloon = "";
+window.text_total_earn = "";
 // init psychoJS:
 const psychoJS = new PsychoJS({
   debug: true
@@ -33,7 +29,7 @@ const psychoJS = new PsychoJS({
 // open window:
 psychoJS.openWindow({
   fullscr: true,
-  color: new util.Color((-1.0000, -1.0000, -1.0000)),
+  color: new util.Color('black'),
   units: 'height',
   waitBlanking: true,
   backgroundImage: '',
@@ -52,6 +48,9 @@ psychoJS.scheduleCondition(function() { return (psychoJS.gui.dialogComponent.but
 // flowScheduler gets run if the participants presses OK
 flowScheduler.add(updateInfo); // add timeStamp
 flowScheduler.add(experimentInit);
+flowScheduler.add(safeRoutineBegin());
+flowScheduler.add(safeRoutineEachFrame());
+flowScheduler.add(safeRoutineEnd());
 const blocksLoopScheduler = new Scheduler(psychoJS);
 flowScheduler.add(blocksLoopBegin(blocksLoopScheduler));
 flowScheduler.add(blocksLoopScheduler);
@@ -116,7 +115,18 @@ async function updateInfo() {
 }
 
 
+var safeClock;
 var changethisClock;
+var time_fix;
+var time_explode;
+var time_fix_rest;
+var len_per_pump;
+var half_len_balloon_begin;
+var money;
+var block;
+var len_max;
+var t_last_balloon;
+var t_total_earn;
 var text_start;
 var trialClock;
 var fix;
@@ -135,8 +145,22 @@ var fix_rest;
 var globalClock;
 var routineTimer;
 async function experimentInit() {
+  // Initialize components for Routine "safe"
+  safeClock = new util.Clock();
   // Initialize components for Routine "changethis"
   changethisClock = new util.Clock();
+  // Run 'Begin Experiment' code from code_changeme
+  time_fix = 1;
+  time_explode = 1;
+  time_fix_rest = 1;
+  len_per_pump = 0.015;
+  half_len_balloon_begin = 0.02;
+  money = 0;
+  block = 0;
+  len_max = Number.parseInt((0.375 / len_per_pump));
+  t_last_balloon = `￥  ${util.pad(Number.parseFloat(0.0).toFixed(2), 5)}`;
+  t_total_earn = `￥  ${util.pad(Number.parseFloat(money).toFixed(2), 5)}`;
+  
   text_start = new visual.TextStim({
     win: psychoJS.window,
     name: 'text_start',
@@ -160,7 +184,7 @@ async function experimentInit() {
     anchor: 'center', 
     lineWidth: 1.0, 
     lineColor: new util.Color('white'), 
-    fillColor: new util.Color('white'), 
+    fillColor: new util.Color((1.0000, 1.0000, 1.0000)), 
     colorSpace: 'rgb', 
     opacity: undefined, 
     depth: -1, 
@@ -178,7 +202,7 @@ async function experimentInit() {
     pos : [0, (- 0.45)], 
     draggable: false,
     size : [0.3, 0.2],
-    color : new util.Color([1,1,1]), opacity : undefined,
+    color : new util.Color('white'), opacity : undefined,
     flipHoriz : false, flipVert : false,
     texRes : 128.0, interpolate : true, depth : -3.0 
   });
@@ -191,7 +215,7 @@ async function experimentInit() {
     pos : [(- 0.5), (- 0.45)], 
     draggable: false,
     size : [0.3, 0.18],
-    color : new util.Color([1,1,1]), opacity : undefined,
+    color : new util.Color('white'), opacity : undefined,
     flipHoriz : false, flipVert : false,
     texRes : 128.0, interpolate : true, depth : -4.0 
   });
@@ -214,10 +238,10 @@ async function experimentInit() {
     image : 'last_balloon.png', mask : undefined,
     anchor : 'center',
     ori : 0.0, 
-    pos : [0.375, (- 0.35)], 
+    pos : [0.375, (- 0.4)], 
     draggable: false,
     size : [0.235, 0.1],
-    color : new util.Color([1,1,1]), opacity : undefined,
+    color : new util.Color('white'), opacity : undefined,
     flipHoriz : false, flipVert : false,
     texRes : 128.0, interpolate : true, depth : -6.0 
   });
@@ -230,7 +254,7 @@ async function experimentInit() {
     pos : [0.375, (- 0.2)], 
     draggable: false,
     size : [0.235, 0.1],
-    color : new util.Color([1,1,1]), opacity : undefined,
+    color : new util.Color('white'), opacity : undefined,
     flipHoriz : false, flipVert : false,
     texRes : 128.0, interpolate : true, depth : -7.0 
   });
@@ -240,9 +264,9 @@ async function experimentInit() {
     text: '',
     font: 'Times New Roman',
     units: undefined, 
-    pos: [0.42, (- 0.35)], draggable: false, height: 0.03,  wrapWidth: undefined, ori: 0.0,
+    pos: [0.42, (- 0.4)], draggable: false, height: 0.03,  wrapWidth: undefined, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color((-1.0000, -1.0000, -1.0000)),  opacity: undefined,
+    color: new util.Color('black'),  opacity: undefined,
     depth: -8.0 
   });
   
@@ -254,7 +278,7 @@ async function experimentInit() {
     units: undefined, 
     pos: [0.42, (- 0.2)], draggable: false, height: 0.03,  wrapWidth: undefined, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color((-1.0000, -1.0000, -1.0000)),  opacity: undefined,
+    color: new util.Color('black'),  opacity: undefined,
     depth: -9.0 
   });
   
@@ -296,6 +320,105 @@ async function experimentInit() {
   routineTimer = new util.CountdownTimer();  // to track time remaining of each (non-slip) routine
   
   return Scheduler.Event.NEXT;
+}
+
+
+var t;
+var frameN;
+var continueRoutine;
+var routineForceEnded;
+var safeMaxDurationReached;
+var safeMaxDuration;
+var safeComponents;
+function safeRoutineBegin(snapshot) {
+  return async function () {
+    TrialHandler.fromSnapshot(snapshot); // ensure that .thisN vals are up to date
+    
+    //--- Prepare to start Routine 'safe' ---
+    t = 0;
+    frameN = -1;
+    continueRoutine = true; // until we're told otherwise
+    // keep track of whether this Routine was forcibly ended
+    routineForceEnded = false;
+    safeClock.reset(routineTimer.getTime());
+    routineTimer.add(0.500000);
+    safeMaxDurationReached = false;
+    // update component parameters for each repeat
+    psychoJS.experiment.addData('safe.started', globalClock.getTime());
+    safeMaxDuration = 0.5
+    // keep track of which components have finished
+    safeComponents = [];
+    
+    safeComponents.forEach( function(thisComponent) {
+      if ('status' in thisComponent)
+        thisComponent.status = PsychoJS.Status.NOT_STARTED;
+       });
+    return Scheduler.Event.NEXT;
+  }
+}
+
+
+function safeRoutineEachFrame() {
+  return async function () {
+    //--- Loop for each frame of Routine 'safe' ---
+    // get current time
+    t = safeClock.getTime();
+    frameN = frameN + 1;// number of completed frames (so 0 is the first frame)
+    // update/draw components on each frame
+    // is it time to end the Routine? (based on local clock)
+    if (t > safeMaxDuration) {
+        safeMaxDurationReached = true
+        continueRoutine = false
+    }
+    // check for quit (typically the Esc key)
+    if (psychoJS.experiment.experimentEnded || psychoJS.eventManager.getKeys({keyList:['escape']}).length > 0) {
+      return quitPsychoJS('The [Escape] key was pressed. Goodbye!', false);
+    }
+    
+    // check if the Routine should terminate
+    if (!continueRoutine) {  // a component has requested a forced-end of Routine
+      routineForceEnded = true;
+      return Scheduler.Event.NEXT;
+    }
+    
+    continueRoutine = false;  // reverts to True if at least one component still running
+    safeComponents.forEach( function(thisComponent) {
+      if ('status' in thisComponent && thisComponent.status !== PsychoJS.Status.FINISHED) {
+        continueRoutine = true;
+      }
+    });
+    
+    // refresh the screen if continuing
+    if (continueRoutine && routineTimer.getTime() > 0) {
+      return Scheduler.Event.FLIP_REPEAT;
+    } else {
+      return Scheduler.Event.NEXT;
+    }
+  };
+}
+
+
+function safeRoutineEnd(snapshot) {
+  return async function () {
+    //--- Ending Routine 'safe' ---
+    safeComponents.forEach( function(thisComponent) {
+      if (typeof thisComponent.setAutoDraw === 'function') {
+        thisComponent.setAutoDraw(false);
+      }
+    });
+    psychoJS.experiment.addData('safe.stopped', globalClock.getTime());
+    if (routineForceEnded) {
+        routineTimer.reset();} else if (safeMaxDurationReached) {
+        safeClock.add(safeMaxDuration);
+    } else {
+        safeClock.add(0.500000);
+    }
+    // Routines running outside a loop should always advance the datafile row
+    if (currentLoop === psychoJS.experiment) {
+      psychoJS.experiment.nextEntry(snapshot);
+    }
+    return Scheduler.Event.NEXT;
+  }
 }
 
 
@@ -346,7 +469,7 @@ function trialsLoopBegin(trialsLoopScheduler, snapshot) {
     // set up handler to look after randomisation of conditions etc
     trials = new TrialHandler({
       psychoJS: psychoJS,
-      nReps: 10, method: TrialHandler.Method.FULLRANDOM,
+      nReps: 1, method: TrialHandler.Method.FULLRANDOM,
       extraInfo: expInfo, originPath: undefined,
       trialList: 'condition.xlsx',
       seed: undefined, name: 'trials'
@@ -437,11 +560,8 @@ function blocksLoopEndIteration(scheduler, snapshot) {
 }
 
 
-var t;
-var frameN;
-var continueRoutine;
-var routineForceEnded;
 var changethisMaxDurationReached;
+var t_start;
 var changethisMaxDuration;
 var changethisComponents;
 function changethisRoutineBegin(snapshot) {
@@ -458,6 +578,10 @@ function changethisRoutineBegin(snapshot) {
     routineTimer.add(1.500000);
     changethisMaxDurationReached = false;
     // update component parameters for each repeat
+    // Run 'Begin Routine' code from code_changeme
+    block += 1;
+    t_start = `block ${block}/3`;
+    
     text_start.setText(t_start);
     psychoJS.experiment.addData('changethis.started', globalClock.getTime());
     changethisMaxDuration = null
@@ -603,7 +727,7 @@ function trialRoutineBegin(snapshot) {
     resp_old = [];
     resp_new = [];
     explode_list = list(util.range(1, (explode_range + 1)));
-    np.random.shuffle(explode_list);
+    util.shuffle(explode_list);
     listindex = util.index(explode_list, 1);
     
     key_resp_1.keys = undefined;
@@ -653,7 +777,7 @@ function trialRoutineEachFrame() {
     frameN = frameN + 1;// number of completed frames (so 0 is the first frame)
     // update/draw components on each frame
     // Run 'Each Frame' code from code_trial
-    resp_new = key_resp_1.keys;
+    resp_new = key_resp_1.keys || [];
     if ((resp_new !== resp_old)) {
         if ((resp_new.slice((- 1))[0] === "j")) {
             n_pump += 1;
@@ -721,6 +845,8 @@ function trialRoutineEachFrame() {
         key_resp_1.keys = _key_resp_1_allKeys.map((key) => key.name);  // storing all keys
         key_resp_1.rt = _key_resp_1_allKeys.map((key) => key.rt);
         key_resp_1.duration = _key_resp_1_allKeys.map((key) => key.duration);
+        // a response ends the routine
+        continueRoutine = false;
       }
     }
     
@@ -863,8 +989,6 @@ function trialRoutineEachFrame() {
 }
 
 
-var t_last_balloon;
-var t_total_earn;
 function trialRoutineEnd(snapshot) {
   return async function () {
     //--- Ending Routine 'trial' ---
@@ -900,6 +1024,7 @@ function trialRoutineEnd(snapshot) {
     if (typeof key_resp_1.keys !== 'undefined') {  // we had a response
         psychoJS.experiment.addData('key_resp_1.rt', key_resp_1.rt);
         psychoJS.experiment.addData('key_resp_1.duration', key_resp_1.duration);
+        routineTimer.reset();
         }
     
     key_resp_1.stop();
