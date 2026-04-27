@@ -725,7 +725,15 @@ function trialRoutineBegin(snapshot) {
                     return s;
             }
     
-            half_len_balloon = half_len_balloon_begin;
+    half_len_balloon = half_len_balloon_begin;
+    // condition.xlsx may contain quoted color strings like "\"blue\"".
+    // Normalize to a plain color token to avoid PsychoJS color parsing errors.
+    if (typeof color_balloon === 'string') {
+        color_balloon = color_balloon.trim().replace(/^["']+|["']+$/g, '');
+    }
+    if (!color_balloon) {
+        color_balloon = 'white';
+    }
     size_balloon = [(2 * half_len_balloon), (2 * half_len_balloon)];
     n_pump = 0;
     resp_old = [];
