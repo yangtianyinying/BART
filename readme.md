@@ -1,41 +1,53 @@
-# BART 静态网站版本
+# 经典 BART（jsPsych 静态版）
 
-这个项目已整理为可直接托管的静态网站（例如 GitHub Pages、Netlify、Vercel 静态模式）。
+本项目实现了经典 Balloon Analogue Risk Task（BART）风险决策偏好实验，采用纯静态网站架构，可直接部署到 GitHub Pages。
 
-## 目录说明
+## 本地依赖（无 CDN）
 
-- `index.html`：网页入口
-- `BART.js`：现代浏览器实验脚本（ES Module）
-- `BART-legacy-browsers.js`：旧浏览器兼容脚本（nomodule）
-- `*.png`、`condition.xlsx`：实验资源文件
-- `data/`：运行时数据输出目录占位（仓库中仅保留 `.gitkeep`）
+项目已内置 jsPsych 运行依赖，不再从外部 CDN 拉取：
 
-## 已做的静态化处理
+- `vendor/jspsych/jspsych-7.3.4.js`
+- `vendor/jspsych/plugins/plugin-html-button-response-1.2.0.js`
+- `vendor/jspsych/css/jspsych.css`
 
-- PsychoJS 运行库改为直接从 `https://pavlovia.org/lib/` 加载（不依赖本地 `lib/` 目录）
-- 运行生成的数据文件默认不再纳入版本控制（`data/` 已忽略）
-- 本地敏感目录 `.ssh/` 已加入忽略规则
+这样在网络不稳定或离线环境（如实验室内网）也能稳定运行。
 
-## 本地预览
+## 实验参数
 
-建议用任意静态服务器启动（不要直接双击 `index.html`）：
+- 总试次：30（橙/黄/蓝各 10）
+- 每次充气收益：`$0.05`
+- 风险上限：`8 / 32 / 128`（实验开始时随机映射到三种颜色）
+- 爆炸机制：每个气球独立抽样爆炸阈值 `1..maxPumps`；当 `pumps >= threshold` 时爆炸
 
-```bash
-python -m http.server 8000
-```
+## 指标输出
 
-然后打开：
+结束页会显示：
 
-`http://localhost:8000/`
+- 充气总次数（Total Pumps）
+- 调整充气次数（Adjusted Pumps，排除爆炸试次后对充气次数取平均）
+- 气球爆炸次数（Explosion Count）
+- 总收益（Total Earnings）
 
-## 部署到 GitHub Pages
+并支持下载 CSV（逐试次数据）。
 
-1. 推送到 GitHub 仓库（你已完成）
-2. 在仓库设置中开启 Pages（`Deploy from a branch`）
-3. 选择 `master` 分支根目录 `/ (root)`
-4. 等待部署完成后访问站点 URL
+## 本地运行
 
-## 注意
+推荐使用本地静态服务器运行：
 
-- 该实验使用 PsychoJS 在线库，部署环境需要能访问 `pavlovia.org`
-- 浏览器端文件写入受限，数据保存行为取决于运行平台与配置
+1. 进入项目目录
+2. 执行 `python -m http.server 8000`
+3. 浏览器访问 `http://localhost:8000`
+
+若在 Cursor 预览中调试，建议每次改动后使用强制刷新（Ctrl+Shift+R）。
+
+## GitHub Pages 部署
+
+1. 创建 GitHub 仓库并推送本目录内容到 `main` 分支。
+2. 仓库进入 **Settings -> Pages**。
+3. 在 **Build and deployment** 里选择：
+   - Source: `Deploy from a branch`
+   - Branch: `main` / `(root)`
+4. 保存后等待部署完成。
+5. 访问 `https://<你的用户名>.github.io/<仓库名>/`。
+
+`.nojekyll` 文件已包含在项目中，避免静态资源被 Jekyll 特殊处理。
